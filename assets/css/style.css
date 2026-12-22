@@ -1,400 +1,220 @@
-/* =============================================================================
-   teo's codex — the whole design system, plain CSS (no build step)
+/* ==========================================================================
+   teo's codex, "Candle"
 
-   One quiet column in two inks, lamp-black and vermilion, on bone paper.
-   Dark mode is the reverse print, lit by the lamp in the top-right corner.
+   One column, one typeface (Brygada 1918) and one drawing: the candle, which
+   is also the light/dark switch. Nothing moves and nothing floats.
 
-   Fonts   Big Shoulders (display) · IBM Plex Serif (reading) · Codex Mono (strip, docket, labels, code).
-           All self-hosted from /assets/fonts/ (no Google Fonts request). Codex Mono is Monaspace Krypton
-           (Lettermatic for GitHub), subset to Latin and renamed, as its licence asks of modified copies.
-   Tokens  live ONLY in the three theme blocks below. Dark-only behaviour is token-driven
-           (--lit / --unlit, --anim-*), so light ⇄ dark is instant: no colour transitions anywhere.
-   Lamp    <button id="theme-toggle" aria-pressed> in _includes/lamp.html. JS contract:
-           localStorage "codex-theme" + data-theme on <html>.
-   Plates  <img> + a filter chain ending in url(#duotone); the SVG defs live in _layouts/default.html.
-   ============================================================================= */
+   Colours are the first block below. Sizes are in rem, so the reader's own
+   browser text size is respected.
+   ========================================================================== */
 
-/* ---- fonts (woff2, split by alphabet: a page downloads only the pieces its text uses) ---- */
-@font-face{font-family:"Big Shoulders";src:url("../fonts/big-shoulders-latin.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap;unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+2007-200B, U+2010, U+2012-2015, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2044, U+2052, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215}
-@font-face{font-family:"Big Shoulders";src:url("../fonts/big-shoulders-latin-ext.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap;unicode-range:U+0100-0130, U+0134-0148, U+014A-0151, U+0154-017E, U+018E-018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DD, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EA0-1EF9, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113}
-@font-face{font-family:"Codex Mono";src:url("../fonts/codex-mono-regular-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+2010, U+2012-2024, U+2026, U+2030, U+2032-2035, U+2039-203A, U+203C-2040, U+2044-204A, U+205F, U+2062-2064, U+2074, U+20AC, U+2122, U+2190-2193, U+2212}
-@font-face{font-family:"Codex Mono";src:url("../fonts/codex-mono-regular-latin-ext.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-0130, U+0132-0148, U+014A-0151, U+0154-017E, U+0188, U+018F, U+0192, U+0199, U+019B, U+019D, U+01A0-01A1, U+01A5, U+01AD, U+01AF-01B0, U+01C0-01C3, U+01E6-01E7, U+01EA-01EB, U+01FC-01FF, U+0218-021B, U+0232-0233, U+0237, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF-20C0, U+2113, U+2C7C-2C7D, U+A7F2-A7F4}
-@font-face{font-family:"Codex Mono";src:url("../fonts/codex-mono-bold-latin.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+2010, U+2012-2024, U+2026, U+2030, U+2032-2035, U+2039-203A, U+203C-2040, U+2044-204A, U+205F, U+2062-2064, U+2074, U+20AC, U+2122, U+2190-2193, U+2212}
-@font-face{font-family:"Codex Mono";src:url("../fonts/codex-mono-bold-latin-ext.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-0130, U+0132-0148, U+014A-0151, U+0154-017E, U+0188, U+018F, U+0192, U+0199, U+019B, U+019D, U+01A0-01A1, U+01A5, U+01AD, U+01AF-01B0, U+01C0-01C3, U+01E6-01E7, U+01EA-01EB, U+01FC-01FF, U+0218-021B, U+0232-0233, U+0237, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EA0-1EF9, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF-20C0, U+2113, U+2C7C-2C7D, U+A7F2-A7F4}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Regular-Latin1.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Regular-Latin2.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Regular-Latin3.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0102-0103, U+01CD-01DC, U+1E0C-1E0D, U+1E12-1E13, U+1E24-1E25, U+1E36-1E37, U+1E3C-1E3D, U+1E40-1E47, U+1E4A-1E4B, U+1E62-1E63, U+1E6C-1E6D, U+1E70-1E71, U+1E92-1E93, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Regular-Pi.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0E3F, U+2000-200D, U+2010-2012, U+2015, U+2028-2029, U+202F, U+2032-2033, U+203E, U+2070, U+2074-2079, U+2080-2089, U+2113, U+2116, U+2126, U+212E, U+2150-2151, U+2153-215E, U+2190-2199, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7, U+21BA-21BB, U+21C4, U+21C6, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A, U+221E, U+222B, U+2236, U+2248, U+2260, U+2264-2265, U+25CA, U+2713, U+274C, U+2B0E-2B11, U+ECE0, U+EFCC, U+FEFF, U+FFFD}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Regular-Greek.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+037E, U+0386-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+03D0-03D1, U+03D5}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Italic-Latin1.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Italic-Latin2.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Italic-Latin3.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0102-0103, U+01CD-01DC, U+1E0C-1E0D, U+1E12-1E13, U+1E24-1E25, U+1E36-1E37, U+1E3C-1E3D, U+1E40-1E47, U+1E4A-1E4B, U+1E62-1E63, U+1E6C-1E6D, U+1E70-1E71, U+1E92-1E93, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Italic-Pi.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0E3F, U+2000-200D, U+2010-2012, U+2015, U+2028-2029, U+202F, U+2032-2033, U+203E, U+2070, U+2074-2079, U+2080-2089, U+2113, U+2116, U+2126, U+212E, U+2150-2151, U+2153-215E, U+2190-2199, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7, U+21BA-21BB, U+21C4, U+21C6, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A, U+221E, U+222B, U+2236, U+2248, U+2260, U+2264-2265, U+25CA, U+2713, U+274C, U+2B0E-2B11, U+ECE0, U+EFCC, U+FEFF, U+FFFD}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-Italic-Greek.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+037E, U+0386-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+03D0-03D1, U+03D5}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBold-Latin1.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBold-Latin2.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBold-Latin3.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0102-0103, U+01CD-01DC, U+1E0C-1E0D, U+1E12-1E13, U+1E24-1E25, U+1E36-1E37, U+1E3C-1E3D, U+1E40-1E47, U+1E4A-1E4B, U+1E62-1E63, U+1E6C-1E6D, U+1E70-1E71, U+1E92-1E93, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBold-Pi.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0E3F, U+2000-200D, U+2010-2012, U+2015, U+2028-2029, U+202F, U+2032-2033, U+203E, U+2070, U+2074-2079, U+2080-2089, U+2113, U+2116, U+2126, U+212E, U+2150-2151, U+2153-215E, U+2190-2199, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7, U+21BA-21BB, U+21C4, U+21C6, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A, U+221E, U+222B, U+2236, U+2248, U+2260, U+2264-2265, U+25CA, U+2713, U+274C, U+2B0E-2B11, U+ECE0, U+EFCC, U+FEFF, U+FFFD}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBold-Greek.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+037E, U+0386-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+03D0-03D1, U+03D5}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBoldItalic-Latin1.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap;unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBoldItalic-Latin2.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap;unicode-range:U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBoldItalic-Latin3.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap;unicode-range:U+0102-0103, U+01CD-01DC, U+1E0C-1E0D, U+1E12-1E13, U+1E24-1E25, U+1E36-1E37, U+1E3C-1E3D, U+1E40-1E47, U+1E4A-1E4B, U+1E62-1E63, U+1E6C-1E6D, U+1E70-1E71, U+1E92-1E93, U+1EA0-1EF9, U+20AB}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBoldItalic-Pi.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap;unicode-range:U+0E3F, U+2000-200D, U+2010-2012, U+2015, U+2028-2029, U+202F, U+2032-2033, U+203E, U+2070, U+2074-2079, U+2080-2089, U+2113, U+2116, U+2126, U+212E, U+2150-2151, U+2153-215E, U+2190-2199, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7, U+21BA-21BB, U+21C4, U+21C6, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A, U+221E, U+222B, U+2236, U+2248, U+2260, U+2264-2265, U+25CA, U+2713, U+274C, U+2B0E-2B11, U+ECE0, U+EFCC, U+FEFF, U+FFFD}
-@font-face{font-family:"IBM Plex Serif";src:url("../fonts/IBMPlexSerif-SemiBoldItalic-Greek.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap;unicode-range:U+037E, U+0386-038A, U+038C, U+038E-03A1, U+03A3-03CE, U+03D0-03D1, U+03D5}
+/* ---- fonts: self-hosted, split by alphabet; a page only downloads what its text uses ---- */
+@font-face{font-family:"Brygada 1918";src:url("../fonts/brygada-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Brygada 1918";src:url("../fonts/brygada-latin-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Brygada 1918";src:url("../fonts/brygada-latin-ext.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Brygada 1918";src:url("../fonts/brygada-latin-ext-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Brygada 1918";src:url("../fonts/brygada-greek.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"Brygada 1918";src:url("../fonts/brygada-greek-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap;unicode-range:U+0370-03FF}
+/* code only: Monaspace Krypton, under the name its licence asks for */
+@font-face{font-family:"Codex Mono";src:url("../fonts/codex-mono-regular-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 
+/* ---- colours ---- */
 :root{
-  --paper:#e7e0cf; --paper-2:#ddd5c1; --paper-3:#d2c9b2;
-  --ink:#141210; --ink-2:#3a3631; --ink-3:#5b564e;
-  --red:#a51d0e;            /* small red text: 5.7:1 on paper */
-  --red-2:#c0281a;          /* display red (≥24px) and rules */
-  --on-red:#efe8d8;
-  --amber:#e9a53a; --amber-2:#ffd27a; --bone:#e9e2d1;
-  --hair:rgba(20,18,16,.34);/* hairline rules */
-  --sel:rgba(192,40,26,.18);
-  --lit:0; --unlit:1; --anim-aura:none; --anim-dots:none; --anim-flame:none;
-  --display:"Big Shoulders","Arial Narrow",Impact,sans-serif;
-  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
-  --mono:"Codex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --measure:40rem;
+  --bg:#f7f8f6;      /* page */
+  --ink:#1d2b4f;     /* text, links, buttons */
+  --soft:#46526f;    /* dates, captions, notes */
+  --line:#7a849b;    /* input borders, quiet underlines */
+  --hair:#d3d8e0;    /* dividers */
+  --flame:none;      /* the candle is out */
+  --glow:none;
   color-scheme:light;
 }
 [data-theme="dark"]{
-  --paper:#0f0e0d; --paper-2:#181614; --paper-3:#252119;
-  --ink:#e9e2d1; --ink-2:#cfc7b4; --ink-3:#a9a291;
-  --red:#f0603f; --red-2:#e5502f; --on-red:#0f0e0d;
-  --amber:#f0b04a; --amber-2:#ffe0a0; --bone:#e9e2d1;
-  --hair:rgba(233,226,209,.3);
-  --sel:rgba(240,96,63,.28);
-  --lit:1; --unlit:0; --anim-aura:aura-a; --anim-dots:aura-b; --anim-flame:flick;
+  --bg:#12110f;
+  --ink:#f1eadf;
+  --soft:#c3bbad;
+  --line:#8a8376;
+  --hair:#37332c;
+  --flame:inline;    /* the candle is lit, with a still glow at the top of the page */
+  --glow:radial-gradient(280px 200px at 50% 74px,rgba(255,176,72,.30),rgba(255,150,50,.10) 55%,transparent 100%);
   color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0f0e0d; --paper-2:#181614; --paper-3:#252119;
-  --ink:#e9e2d1; --ink-2:#cfc7b4; --ink-3:#a9a291;
-  --red:#f0603f; --red-2:#e5502f; --on-red:#0f0e0d;
-  --amber:#f0b04a; --amber-2:#ffe0a0; --bone:#e9e2d1;
-  --hair:rgba(233,226,209,.3);
-  --sel:rgba(240,96,63,.28);
-  --lit:1; --unlit:0; --anim-aura:aura-a; --anim-dots:aura-b; --anim-flame:flick;
-  color-scheme:dark;
-}}
-
-/* ---- reset-ish ---- */
-*,*::before,*::after{box-sizing:border-box;}
-body,h1,h2,h3,h4,p,figure,blockquote,ul,ol,dl,dd{margin:0;}
-img,svg{display:block;max-width:100%;height:auto;}
-button,input{font:inherit;color:inherit;}
-::selection{background:var(--sel);}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;}
-html{background:var(--paper);scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-@view-transition{navigation:auto;}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:cubic-bezier(.4,0,.2,1);}
-
-body{
-  font-family:var(--serif);font-size:1.15rem;line-height:1.68;font-weight:400;color:var(--ink);
-  background:var(--paper);min-height:100vh;display:flex;flex-direction:column;
-  position:relative;z-index:0;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  font-feature-settings:"kern","liga";
+/* the same dark colours again, for readers whose device is set to dark and who haven't chosen */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12110f;
+    --ink:#f1eadf;
+    --soft:#c3bbad;
+    --line:#8a8376;
+    --hair:#37332c;
+    --flame:inline;
+    --glow:radial-gradient(280px 200px at 50% 74px,rgba(255,176,72,.30),rgba(255,150,50,.10) 55%,transparent 100%);
+    color-scheme:dark;
+  }
 }
-a{color:inherit;text-decoration:none;}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-.skip{position:absolute;left:-9999px;top:.5rem;z-index:100;}
-.skip:focus{left:.75rem;background:var(--ink);color:var(--paper);padding:.55rem .9rem;font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.1em;}
-
-/* ---- the lamp's light (dark only): a soft fixed tint from the top-right, plus a halftone glow printed
-       into the sheet's top-right corner (absolute, top of page, masked so it fades out before the
-       reading column; it never travels with the text) ---- */
-body::before,body::after{content:"";z-index:-1;pointer-events:none;opacity:var(--lit);}
-body::before{position:absolute;top:0;left:0;right:0;height:100vh;background:radial-gradient(105% 78% at 100% -8%, rgba(240,176,74,.30), rgba(229,80,47,.15) 34%, transparent 64%);
-  animation:var(--anim-aura) 7.5s ease-in-out infinite;}
-body::after{position:absolute;top:0;right:0;width:min(100%,60rem);height:clamp(16rem,48vh,34rem);
-  background:radial-gradient(circle, rgba(255,208,112,.7) 0 1.05px, transparent 1.55px) 0 0/7px 7px;
-  -webkit-mask-image:radial-gradient(farthest-side at 100% 0, #000 6%, transparent 74%);mask-image:radial-gradient(farthest-side at 100% 0, #000 6%, transparent 74%);
-  animation:var(--anim-dots) 5.5s ease-in-out infinite;}
-@keyframes aura-a{0%,100%{opacity:.72;}50%{opacity:1;}}
-@keyframes aura-b{0%,100%{opacity:.55;}50%{opacity:.9;}}
-
-/* ---- one column for everything ---- */
-.wrap{width:100%;max-width:calc(var(--measure) + 2 * clamp(1rem,4vw,2.5rem));margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem);}
-.meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.6;}
-/* .mono: the small uppercase label, for use inside posts and pages (kept from the previous theme) */
-.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
-
-/* ---- the top strip: name · founding year · nav, over a 2px ink rule ---- */
-.mast{position:relative;}
-.imprint{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.25rem;padding:.95rem 0 .6rem;border-bottom:2px solid var(--ink);
-  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;}
-.imprint-name{font:inherit;font-weight:700;letter-spacing:.16em;margin:0;}
-.imprint-name a{color:var(--ink);}
-.imprint-name a:hover{color:var(--red);}
-.imprint-line{color:var(--ink-3);margin:0;letter-spacing:.22em;}
-.site-nav{margin-left:auto;display:flex;gap:1.25rem;}
-.site-nav a{color:var(--ink-2);padding-bottom:2px;border-bottom:1px solid transparent;}
-.site-nav a:hover{color:var(--red);}
-.site-nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink);}
-
-/* ---- the lamp: a woodcut candle in a stamped circular badge (the theme toggle) ---- */
-.lamp{position:absolute;top:.55rem;right:clamp(.85rem,2.2vw,1.6rem);z-index:60;width:66px;height:66px;padding:0;margin:0;border:0;
-  border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:transform .12s ease;}
-.lamp::before{content:"";position:absolute;inset:-12px;border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(circle, rgba(255,208,112,.9) 0 1.1px, transparent 1.6px) 0 0/5px 5px;
-  -webkit-mask-image:radial-gradient(circle, #000 35%, transparent 72%);mask-image:radial-gradient(circle, #000 35%, transparent 72%);
-  opacity:var(--lit);}
-.lamp svg{width:100%;height:100%;overflow:visible;}
-.lamp .badge-mis{fill:none;stroke:var(--red-2);stroke-width:2.8;transform:translate(1.3px,1.1px);}
-.lamp .badge{fill:var(--paper);stroke:var(--ink);stroke-width:2.8;}
-.lamp .badge-in{fill:none;stroke:var(--ink);stroke-width:1;opacity:.9;}
-.lamp .ring{font-family:var(--mono);font-weight:700;font-size:5.2px;letter-spacing:.37px;fill:var(--ink);transform-box:fill-box;transform-origin:center;transition:transform .15s ease;}
-.lamp .wax{fill:var(--ink);}
-.lamp .cut{stroke:var(--paper);stroke-linecap:round;fill:none;}
-.lamp .wick{stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;}
-.lamp .flame{opacity:var(--lit);}
-.lamp .f-out{fill:var(--red-2);}
-.lamp .f-in{fill:var(--amber);}
-.lamp .f-core{fill:var(--amber-2);}
-.lamp .flick{transform-box:fill-box;transform-origin:50% 100%;animation:var(--anim-flame) 1.7s ease-in-out infinite;}
-.lamp .halo{fill:url(#halo-g);opacity:var(--lit);}
-.lamp:hover{transform:scale(1.06);}
-.lamp:hover .ring{transform:rotate(14deg);}
-.lamp:hover .badge{stroke:var(--red-2);}
-.lamp:active{transform:scale(.94);transition-duration:.06s;}
-.lamp:focus-visible{outline:3px solid var(--red);outline-offset:4px;}
-@keyframes flick{0%,100%{transform:scaleY(1) scaleX(1) rotate(0);}25%{transform:scaleY(1.07) scaleX(.95) rotate(-1.5deg);}50%{transform:scaleY(.96) scaleX(1.04) rotate(1.2deg);}75%{transform:scaleY(1.04) scaleX(.98) rotate(-.8deg);}}
-
-/* ---- home: the decrees, one quiet column ---- */
-main{flex:1 0 auto;}
-.decrees{list-style:none;padding:0;margin:0;}
-.decree{border-top:1px solid var(--hair);}
-.decree:first-child{border-top:0;}
-.decree-link{display:block;padding:2.1rem 0 2.7rem;color:inherit;}
-.d-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;}
-.d-no{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--red-2);}
-.d-date{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
-.d-annex{color:var(--ink-2);margin-left:.5em;white-space:nowrap;}
-.d-title{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.04;letter-spacing:-.005em;color:var(--ink);
-  margin:.6rem 0 1.05rem;text-wrap:balance;}
-.plate{display:block;position:relative;overflow:hidden;background:var(--paper-2);aspect-ratio:1600/300;box-shadow:0 0 0 1px var(--hair);}
-.plate picture{display:contents;}
-.plate img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(1.15) contrast(1.2) url(#duotone);}
-/* a decree without an image: a typographic plate, the title's initial in ink on the second paper */
-.plate--blank b{position:absolute;right:.06em;bottom:-.24em;font-family:var(--display);font-weight:900;font-size:clamp(5rem,12vw,9rem);line-height:1;color:var(--ink);letter-spacing:-.02em;}
-.decree-link:hover .d-title{color:var(--red);}
-.decree-link:hover .plate,.decree-link:focus-visible .plate{box-shadow:0 0 0 1px var(--red-2);}
-.decree-link:focus-visible{outline-offset:6px;}
-.empty{padding:3rem 0;font:700 .7rem/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
-
-/* ---- article (and annex): the pamphlet ---- */
-.pamphlet{padding:1.7rem 0 0;}
-.docket{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);line-height:1.9;margin-bottom:1.5rem;}
-.post-no{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--red-2);margin:0 0 .55rem;}
-.post-title{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5vw,3.2rem);line-height:.98;letter-spacing:-.008em;
-  color:var(--ink);margin:0 0 .9rem;text-wrap:balance;}
-.byline{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:1.7rem;}
-.byline a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red-2);text-decoration-thickness:1.5px;text-underline-offset:.22em;}
-.byline a:hover{color:var(--red);}
-.post-hero{margin:0 0 2rem;}
-.post-hero .plate{aspect-ratio:1600/600;}
-figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:.6rem;}
-
-/* contents: the sections (roman, like the § marks), then any annexes (by letter) */
-.contents{margin:0 0 2.6rem;padding:.85rem 0 1rem;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
-.contents .meta{display:block;color:var(--ink-3);margin-bottom:.45rem;font-weight:700;letter-spacing:.2em;font-size:.66rem;}
-.contents ol{list-style:none;counter-reset:c;padding:0;margin:0;}
-.contents ol+.meta{margin-top:.8rem;padding-top:.75rem;border-top:1px dotted var(--hair);}
-.contents li{counter-increment:c;}
-.contents a{display:flex;gap:.75rem;align-items:baseline;padding:.22rem 0;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.1;color:var(--ink);}
-.contents a::before{content:counter(c,upper-roman);font:700 .66rem/1 var(--mono);color:var(--ink-3);min-width:2rem;letter-spacing:.1em;}
-.contents a:hover{color:var(--red);}
-.contents .c-annexes a::before{content:attr(data-annex);color:var(--red);}
-/* plain: the headings carry their own numbering */
-.contents--plain .c-sections a::before{content:none;}
-/* index: many short sections (a glossary A–Z): the single letters share rows as a thumb index,
-   longer section names keep a row each */
-.contents--index .c-sections{display:flex;flex-wrap:wrap;}
-.contents--index .c-sections li{flex:0 0 100%;}
-.contents--index .c-sections li.is-letter{flex:0 0 2.75rem;}
-.contents--index .c-sections a::before{content:none;}
-.contents--index .c-sections .is-letter a{min-height:2.75rem;align-items:center;padding:0;}
-@media (hover:hover) and (pointer:fine) and (min-width:46.01rem){.contents--index .c-sections li.is-letter{flex-basis:2.2rem;}}
-/* the annexes again, at the end of the article */
-.contents--end{margin:2.6rem 0 0;}
-
-/* prose */
-.prose{overflow-wrap:break-word;}
-.prose>*+*{margin-top:1.3em;}
-.prose p{text-wrap:pretty;}
-.prose ul,.prose ol{padding-left:1.3em;}
-.prose li{margin-top:.35em;} .prose li::marker{color:var(--red);}
-.prose a{text-decoration:underline;text-decoration-color:var(--red-2);text-decoration-thickness:1.5px;text-underline-offset:.16em;}
-.prose a:hover{color:var(--red);}
-.prose strong{font-weight:600;color:var(--ink);}
-.prose em{font-style:italic;}
-.prose h2{font-family:var(--display);font-weight:800;font-size:1.8rem;line-height:1.04;letter-spacing:-.005em;
-  margin:2.3em 0 .6em;color:var(--ink);text-wrap:balance;}
-.prose h3{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.12;margin:1.8em 0 .4em;text-wrap:balance;}
-.prose h4{font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:1.7em 0 .3em;}
-.prose :is(h2,h3,h4):target{color:var(--red);}
-/* articles: drop cap + auto-numbered § sections */
-.post-body>p:first-of-type::first-letter{
-  font-family:var(--display);font-weight:900;float:left;font-size:4.4em;line-height:.78;color:var(--red-2);margin:.07em .5rem 0 0;}
-.post-body{counter-reset:sec;}
-.post-body h2{counter-increment:sec;}
-.post-body h2::before{content:"§\00a0" counter(sec,upper-roman);display:block;font:700 .7rem/1 var(--mono);letter-spacing:.16em;color:var(--red);margin-bottom:.6rem;}
-/* annexes: their headings carry their own numbering, so a short red rule instead of the § mark */
-.annex-body h2::before{content:"";display:block;width:2.25rem;height:2px;background:var(--red-2);margin-bottom:.8rem;}
-blockquote{margin:1.8em 0;padding:.15rem 0 .15rem 1.3rem;border-left:3px solid var(--red-2);
-  font-style:italic;font-size:1.04em;line-height:1.6;color:var(--ink);}
-hr{border:0;height:2px;width:4rem;margin:2.6em 0;background:var(--ink);}
-figure{margin:1.9em 0;}
-.prose img{margin-inline:auto;}
-code,kbd,samp{font-family:var(--mono);}
-:not(pre)>code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);color:var(--ink);padding:.1em .35em;}
-pre{font-family:var(--mono);background:var(--paper-2);border:1px solid var(--hair);padding:1rem 1.1rem;overflow-x:auto;font-size:.85rem;line-height:1.6;}
-pre code{font-family:inherit;background:none;border:0;padding:0;color:var(--ink);font-size:inherit;}
-kbd{font-family:var(--mono);font-size:.8em;padding:.05em .4em;border:1px solid var(--hair);border-bottom-width:2px;background:var(--paper-2);}
-mark{background:var(--sel);color:inherit;}
-abbr[title]{text-decoration:underline dotted;text-underline-offset:.16em;cursor:help;}
-.prose dt{font-weight:600;}
-.prose dd{margin-left:1.3em;}
-.prose table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.92em;line-height:1.5;}
-.prose th,.prose td{padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;}
-.prose thead th{font:700 .68rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid var(--ink);}
-/* footnotes (kramdown) */
-sup{line-height:0;}
-a.footnote{font:700 .72em var(--mono);color:var(--red);text-decoration:none;padding-inline:.1em;}
-.footnotes{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--hair);font-size:.92rem;color:var(--ink-2);}
-.footnotes ol{padding-left:1.3em;}
-a.reversefootnote{text-decoration:none;}
-/* code: Rouge, in the same two inks */
-.highlight pre{margin:0;}
-.highlight .c,.highlight .ch,.highlight .cd,.highlight .cm,.highlight .c1,.highlight .cs,.highlight .cpf{color:var(--ink-3);font-style:italic;}
-.highlight .cp{color:var(--ink-3);}
-.highlight .k,.highlight .kc,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .nt{color:var(--red);}
-.highlight .kt,.highlight .nb,.highlight .bp,.highlight .nc,.highlight .nn,.highlight .no,.highlight .nf,.highlight .fm,.highlight .ne,.highlight .nd{color:var(--ink);font-weight:700;}
-.highlight .o,.highlight .ow,.highlight .p,.highlight .na{color:var(--ink-2);}
-.highlight .s,.highlight .s1,.highlight .s2,.highlight .sa,.highlight .sb,.highlight .sc,.highlight .sd,.highlight .se,.highlight .sh,.highlight .si,.highlight .sx,.highlight .sr,.highlight .ss,.highlight .dl{color:var(--ink-2);}
-.highlight .m,.highlight .mb,.highlight .mf,.highlight .mh,.highlight .mi,.highlight .mo,.highlight .il{color:var(--red);}
-.highlight .gd,.highlight .err,.highlight .gp{color:var(--red);}
-.highlight .gi,.highlight .gs{color:var(--ink);font-weight:700;}
-.highlight .gh,.highlight .gu{color:var(--ink-3);font-weight:700;}
-.highlight .ge{font-style:italic;}
-
-.end-mark{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.4rem;font:700 .64rem/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);}
-.end-mark::before{content:"";width:10px;height:10px;background:var(--ink);}
-
-.post-foot{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--hair);}
-.tags{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0;}
-.tags a{color:var(--ink-2);}
-.tags a:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px;}
-.tip{color:var(--ink-2);margin-top:1.2rem;font-size:1rem;}
-.post-foot>.tip:first-child{margin-top:0;}
-.tip b{color:var(--ink);font-weight:600;}
-.tip a{color:var(--red);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em;}
-.pager{margin-top:2.4rem;}
-.post-foot>.pager:first-child{margin-top:.6rem;}
-.pager a{display:block;}
-.pager a+a{margin-top:1.5rem;}
-.pager .dir{display:block;font:700 .64rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.5rem;}
-.pager .ptitle{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.05;color:var(--ink);}
-.pager a:hover .ptitle{color:var(--red);}
-
-.newsletter{margin-top:2.8rem;padding:1.35rem 0 1.6rem;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
-.nl-title{font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1;color:var(--ink);}
-.nl-blurb{font-family:var(--serif);font-style:italic;font-size:.98rem;color:var(--ink-2);margin-top:.45rem;}
-.nl-field{display:flex;gap:.6rem;margin-top:1rem;max-width:26rem;}
-.nl-field input[type="email"]{flex:1;min-width:0;background:var(--paper-2);border:1px solid var(--ink);padding:.6rem .75rem;font-family:var(--mono);font-size:.88rem;color:var(--ink);}
-.nl-field input[type="email"]::placeholder{color:var(--ink-3);}
-.nl-field input[type="email"]:focus{border-color:var(--red-2);outline-offset:2px;}
-.nl-field button{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:.6rem 1.1rem;font:700 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;}
-.nl-field button:hover{background:var(--red-2);border-color:var(--red-2);color:var(--on-red);}
-.nl-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;}
-.nl-done{font-style:italic;color:var(--red);margin:0;}
-@media (max-width:26rem){.nl-field{flex-direction:column;}}
-
-/* ---- pages: about · tags · 404 ---- */
-.page{padding:1.7rem 0 0;}
-.page-kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 1.4rem;}
-.page-title{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5vw,3.2rem);line-height:.98;letter-spacing:-.008em;
-  color:var(--ink);margin:0 0 1.4rem;text-wrap:balance;}
-.tag-index{list-style:none;padding:0;margin:0 0 2.2rem;display:flex;flex-wrap:wrap;gap:.45rem 1.5rem;
-  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;}
-.tag-index a{color:var(--ink-2);} .tag-index a:hover{color:var(--red);}
-.tag-index b{color:var(--red);font-weight:700;margin-left:.35em;}
-.tag-section{border-top:1px solid var(--hair);padding:1.35rem 0 1.5rem;}
-.tag-section h2{display:flex;align-items:baseline;gap:.75rem;margin:0 0 .85rem;font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1;color:var(--ink);}
-.tag-section h2 .n{font:700 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
-.tag-section:target h2{color:var(--red);}
-.tag-list{list-style:none;padding:0;margin:0;}
-.tag-list li+li{margin-top:.6rem;}
-.tag-list a{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .85rem;}
-.tl-no{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1;color:var(--red);}
-.tl-title{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.1;color:var(--ink);}
-.tag-list time{font:700 .64rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
-.tag-list a:hover .tl-title{color:var(--red);}
-
-/* ---- footer: one line ---- */
-.colophon{flex-shrink:0;margin-top:clamp(3rem,7vw,5rem);padding-bottom:5.5rem;}
-.foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.55rem 1rem;padding-top:1rem;border-top:1px solid var(--ink);}
-.motto{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .7rem;}
-.motto .la{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1;color:var(--ink);}
-.motto .gloss{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);}
-.foot-meta{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0;white-space:nowrap;}
-.foot-meta a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}
-.foot-meta a:hover{color:var(--red);}
-.foot-meta .s{margin:0 .35em;}
-
-/* ---- responsive ---- */
-@media (max-width:63.99rem){
-  /* the lamp sits over the column's top-right corner here: keep the strip and the first lines clear of it */
-  .imprint,.docket,.page-kicker{padding-right:5rem;}
-}
-@media (max-width:46rem){
-  .imprint{font-size:.66rem;gap:.3rem .9rem;padding:.85rem 4.6rem .6rem 0;}
-  .docket,.page-kicker{padding-right:4.6rem;}
-  .site-nav{gap:1rem;}
-  .decree-link{padding:1.5rem 0 2rem;}
-  .d-no{font-size:1.7rem;}
-  .d-title{font-size:1.6rem;margin:.5rem 0 .9rem;}
-  .plate{aspect-ratio:1600/520;}
-  .pamphlet{padding-top:1.2rem;}
-  .post-no{font-size:1.7rem;}
-  .post-hero .plate{aspect-ratio:1600/700;}
-  .foot{flex-direction:column;align-items:flex-start;}
-  .lamp{top:.45rem;right:.85rem;width:58px;height:58px;}
-}
-@media (min-width:64rem){
-  .lamp{position:absolute;top:.75rem;right:1.25rem;}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  *,*::before,*::after{transition:none!important;animation:none!important;}
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;}
-}
+/* (":root:root" only makes these win over the block above) */
 @media (prefers-contrast:more){
-  :root{--ink-3:#3a3631;--red:#8a1608;--hair:#141210;}
-  [data-theme="dark"]{--ink-3:#d8d0bd;--red:#ff7a5c;--hair:#e9e2d1;}
-  body::before,body::after,.lamp::before{display:none;}
-  .lamp .badge{stroke-width:4;}
+  :root:root{--soft:var(--ink);--line:var(--ink);--hair:var(--ink);--glow:none}
 }
+
+/* ---- base ---- */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;padding:28px 24px 96px;
+  background:var(--glow) no-repeat;color:var(--ink);
+  font:450 1.281rem/1.65 "Brygada 1918",Georgia,"Times New Roman",serif;
+  overflow-wrap:break-word;
+}
+h1,h2,h3,h4,h5,h6,p,ul,ol,dl,dd,figure,blockquote,pre,table{margin:0;padding:0}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:700;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+[id]{scroll-margin-top:28px}
+button,input{margin:0;border-radius:0;color:inherit;font:inherit;-webkit-appearance:none;appearance:none}
+button{cursor:pointer}
+.wrap{max-width:40rem;margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:1;padding:12px 18px;background:var(--ink);color:var(--bg)}
+
+/* ---- top of the page: the candle, the name, the menu ---- */
+.top{display:flex;flex-direction:column;align-items:center}
+.candle{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 20px;border:0;background:none;font-size:1.062rem;line-height:1.4}
+.candle:hover .candle-label{text-decoration:underline;text-underline-offset:.2em}
+.candle svg{display:block;width:62px;height:68px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.candle .flame{display:var(--flame);fill:#ffbe57;stroke:#ffbe57}
+.candle .core{display:var(--flame);fill:#fff3d6;stroke:none}
+.name{text-decoration:none}
+.name:hover{text-decoration:underline}
+.menu{display:flex;gap:30px;line-height:44px}
+.menu [aria-current]{font-weight:700;text-decoration:none}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;margin-top:6px;line-height:44px}
+.bar .name{font-weight:700}
+.home .candle svg{width:87px;height:96px}
+.home .name{margin-top:26px;font-size:clamp(2.125rem,3.75vw + .68rem,2.875rem);line-height:1.15;font-weight:500}
+.home .menu{margin-top:8px}
+
+/* ---- home ---- */
+.purpose{max-width:30em;margin:28px auto 0;text-align:center;text-wrap:balance;color:var(--soft)}
+.list{margin-top:72px;list-style:none;text-align:center}
+.item+.item{margin-top:80px}
+.item h2{font-size:clamp(1.75rem,3vw + .56rem,2.125rem);line-height:1.22;font-weight:600}
+.item h2 a{display:inline-block;padding:3px 0;text-decoration-color:var(--line)}
+.item h2 a:hover{text-decoration-color:currentColor}
+.meta{margin-top:10px;color:var(--soft)}
+.item .sum{max-width:27em;margin:14px auto 0;text-wrap:balance}
+.item .also{margin-top:12px}
+
+/* ---- the opening of an article or page ---- */
+.head{margin-top:64px;text-align:center}
+.part-of{margin-bottom:14px;text-wrap:balance}
+.title{font-size:clamp(2.25rem,4.2vw + .72rem,3.375rem);line-height:1.1;font-weight:500;letter-spacing:-.01em}
+.lede{max-width:27em;margin:22px auto 0;font-size:1.438rem;line-height:1.5;font-style:italic;text-wrap:balance}
+.head .meta{margin-top:18px}
+.cover{margin-top:44px}
+.cover img{width:100%;aspect-ratio:1616/640;object-fit:cover}
+figcaption{margin-top:12px;text-align:center;text-wrap:balance;color:var(--soft)}
+
+/* ---- "On this page" ---- */
+.toc{max-width:27em;margin:56px auto 0}
+.toc h2{padding-bottom:10px;text-align:center}
+.toc ol{list-style:none}
+.toc a{display:flex;gap:16px;align-items:baseline;min-height:44px;padding:5px 0;line-height:1.45;text-decoration:none}
+.toc .n{flex:none;min-width:1.3em;text-align:right;color:var(--soft)}
+.toc .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.toc a:hover .t{text-decoration-thickness:3px}
+/* an A to Z index: single letters side by side, longer names on a line of their own */
+.toc--index{max-width:none}
+.toc--index ol{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px}
+.toc--index li{flex:0 0 100%}
+.toc--index li.letter{flex:0 0 44px}
+.toc--index a{justify-content:center}
+
+/* ---- the text ---- */
+.text{margin-top:64px}
+.text>*+*{margin-top:1.25em}
+.text h2{margin-top:3em;text-align:center;font-size:1.812rem;line-height:1.25;font-weight:600}
+.text h2+*{margin-top:1em}
+.text h3{margin-top:2.4em;font-size:1.5rem;line-height:1.3}
+.text h2+h3{margin-top:1.4em}
+.text h3+*{margin-top:.5em}
+.text h4,.text h5,.text h6{margin-top:2em}
+.text h4+*,.text h5+*,.text h6+*{margin-top:.4em}
+.text>h2:first-child,.text>h3:first-child{margin-top:0}
+.text ul,.text ol{padding-left:1.3em}
+.text li+li,.text li>ul,.text li>ol,.text li>p+p{margin-top:.6em}
+.text blockquote{padding:0 2em;font-style:italic}
+.text blockquote>*+*{margin-top:1em}
+.text blockquote em{font-style:normal}
+.text figure{margin-top:2.2em;margin-bottom:2.2em}
+.text p>img{margin:1em auto}
+.text hr{width:5rem;height:0;margin:3em auto;border:0;border-top:1px solid var(--line)}
+.text dt{font-weight:700}
+.text dd{padding-left:1.3em}
+.text dd+dt{margin-top:.8em}
+.text sup,.text sub{font-size:.75em;line-height:0}
+.text pre{max-width:100%;overflow-x:auto}
+.text table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:1.125rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.text th,.text td{padding:.55em 1.2em .55em 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.text thead th{border-bottom-color:var(--line)}
+code,kbd,samp,pre{font-family:"Codex Mono",ui-monospace,Consolas,Menlo,monospace;font-weight:400}
+code,kbd,samp{font-size:.84em}
+.text pre{padding:1em 1.2em;border:1px solid var(--line);font-size:1rem;line-height:1.6}
+.text pre code{font-size:inherit}
+.footnotes{margin-top:4em;padding-top:2em;border-top:1px solid var(--hair);font-size:1.125rem;line-height:1.6}
+.footnotes li+li{margin-top:.8em}
+
+/* ---- after the text ---- */
+.after{margin-top:72px;padding-top:36px;border-top:1px solid var(--hair)}
+.after p+p{margin-top:12px}
+
+/* ---- topics page ---- */
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:36px;list-style:none;line-height:44px}
+.jump a{display:block}
+.topic{margin-top:72px;text-align:center}
+.topic h2{font-size:1.812rem;line-height:1.25;font-weight:600}
+.topic ul{margin-top:18px;list-style:none}
+.topic li+li{margin-top:22px}
+.topic .meta{margin-top:2px}
+
+/* ---- foot of the page: email, links, motto ---- */
+.foot{margin-top:88px;padding-top:36px;border-top:1px solid var(--hair);text-align:center}
+.mail{max-width:29rem;margin:0 auto}
+.mail label{font-weight:700}
+.mail-row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.mail input[type="email"]{flex:1 1 220px;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--line);background:transparent}
+.mail button{min-height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.mail button:hover{background:transparent;color:var(--ink)}
+.mail-note,.motto{color:var(--soft)}
+.mail-trap{position:absolute;left:-9999px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:18px;line-height:44px}
+.motto{margin-top:18px}
+
+/* ---- phones ---- */
+@media (max-width:560px){
+  body{padding-left:22px;padding-right:22px;font-size:1.219rem}
+  .list{margin-top:56px}
+  .item+.item{margin-top:64px}
+  .head{margin-top:36px}
+  .lede{font-size:1.312rem}
+  .text h2{font-size:1.688rem}
+  .text h3{font-size:1.375rem}
+  .text blockquote{padding:0 1.2em}
+  .mail button{flex:1 1 100%}
+}
+
+/* ---- Windows high contrast, and paper ---- */
 @media (forced-colors:active){
-  .lamp{border:1px solid ButtonText;forced-color-adjust:none;background:Canvas;}
-  .lamp .badge{fill:Canvas;stroke:ButtonText;}
-  .lamp .badge-in{stroke:ButtonText;} .lamp .badge-mis{stroke:ButtonText;}
-  .lamp .ring{fill:ButtonText;}
-  .lamp .wax{fill:ButtonText;} .lamp .cut{stroke:Canvas;} .lamp .wick{stroke:ButtonText;}
-  .lamp .f-out{fill:Highlight;} .lamp .f-in{fill:Canvas;} .lamp .f-core{fill:Highlight;}
-  .lamp::before,.lamp .halo,body::before,body::after{display:none;}
-  .imprint,.decree,.contents,.post-foot,.newsletter,.foot,.tag-section,.footnotes{border-color:CanvasText;}
-  .end-mark::before,.annex-body h2::before{background:CanvasText;}
-  hr{background:CanvasText;}
-  .plate img{filter:none;}
+  .mail button{border-color:ButtonText}
+  .candle .flame{fill:CanvasText;stroke:CanvasText}
 }
 @media print{
-  :root{--paper:#fff;--ink:#111;--ink-2:#333;--ink-3:#555;--red:#7a1c12;--red-2:#7a1c12;--hair:#999;}
-  html,body{background:#fff;}
-  body::before,body::after,.lamp,.site-nav,.pager,.skip,.newsletter,.tip{display:none!important;}
-  .post-hero,figure,.plate,pre,blockquote{break-inside:avoid;}
-  .prose h2,.prose h3{break-after:avoid;}
+  :root:root{--bg:#fff;--ink:#000;--soft:#333;--line:#777;--hair:#bbb;--glow:none;--flame:none;color-scheme:light}
+  body{padding:0;font-size:11.5pt}
+  .candle,.menu,.toc,.after,.foot,.skip{display:none}
+  .head{margin-top:0}
+  .text h2,.text h3{break-after:avoid}
 }

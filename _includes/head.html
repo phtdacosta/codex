@@ -54,10 +54,10 @@
 {%- endif %}
 
 {%- comment -%} ---- theme colour (both schemes) + flash-free bootstrap ---- {%- endcomment -%}
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7e0cf">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0e0d">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12110f">
 <script>(function(){try{var t=localStorage.getItem('codex-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<style>html{background:#e7e0cf;color-scheme:light}html[data-theme="dark"]{background:#0f0e0d;color-scheme:dark}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#0f0e0d;color-scheme:dark}}</style>
+<style>html{background:#f7f8f6;color-scheme:light}html[data-theme="dark"]{background:#12110f;color-scheme:dark}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#12110f;color-scheme:dark}}</style>
 
 {%- comment -%} ---- Open Graph ---- {%- endcomment -%}
 <meta property="og:type" content="{{ og_type }}">
@@ -92,7 +92,7 @@
 {%- if is_article %}
 <meta name="twitter:label1" content="Reading time">
 <meta name="twitter:data1" content="{{ rmin }} min">
-<meta name="twitter:label2" content="Filed">
+<meta name="twitter:label2" content="Published">
 <meta name="twitter:data2" content="{{ page.date | date: '%Y-%m-%d' }}">
 
 {%- comment -%} ---- citation metadata (Zotero and other reference managers, scholarly indexes) ---- {%- endcomment -%}
@@ -225,10 +225,10 @@
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | absolute_url }}">
 
-{%- comment -%} ---- fonts: self-hosted (declared in style.css); preload the ones that paint first ---- {%- endcomment -%}
-<link rel="preload" href="{{ '/assets/fonts/big-shoulders-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-{%- if is_article or page.layout == "page" %}
-<link rel="preload" href="{{ '/assets/fonts/IBMPlexSerif-Regular-Latin1.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{%- comment -%} ---- fonts: self-hosted (declared in style.css); preload the ones every page starts with ---- {%- endcomment -%}
+<link rel="preload" href="{{ '/assets/fonts/brygada-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{%- if is_article %}
+<link rel="preload" href="{{ '/assets/fonts/brygada-latin-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 {%- endif %}
 
 {%- if site.github.build_revision -%}{%- assign cssver = site.github.build_revision -%}{%- else -%}{%- assign cssver = site.time | date: '%s' -%}{%- endif -%}

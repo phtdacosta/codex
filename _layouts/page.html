@@ -2,15 +2,23 @@
 layout: default
 ---
 {%- comment -%}
-  Plain pages (About, …). Front matter: title, subtitle (a small line above the title),
-  hide_title (keeps the title for screen readers and search only).
+  Plain pages (About, …). Front matter: title, and optionally subtitle, shown under the title.
+  With `hide_title: true` the subtitle takes the title's place.
 {%- endcomment -%}
-<article class="page">
-  {%- if page.subtitle %}
-  <p class="page-kicker">{{ page.subtitle }}</p>
-  {%- endif %}
-  <h1 class="page-title{% if page.hide_title %} sr-only{% endif %}">{{ page.title }}</h1>
-  <div class="prose">
-    {{ content }}
+<article>
+  <header class="head">
+    {%- if page.hide_title and page.subtitle %}
+    <h1 class="title">{{ page.subtitle | smartify }}</h1>
+    {%- elsif page.hide_title %}
+    <h1 class="sr-only">{{ page.title | smartify }}</h1>
+    {%- else %}
+    <h1 class="title">{{ page.title | smartify }}</h1>
+    {%- if page.subtitle %}
+    <p class="lede">{{ page.subtitle | smartify }}</p>
+    {%- endif %}
+    {%- endif %}
+  </header>
+  <div class="text">
+{{ content }}
   </div>
 </article>

@@ -1,0 +1,19 @@
+{%- comment -%}
+  The candle: the site's only drawing, and its light/dark switch. Lit = dark mode.
+  The script at the end of _layouts/default.html drives it; its look is under "top of the page"
+  in assets/css/style.css. The hidden words tell screen readers what "pressed" means.
+{%- endcomment -%}
+<button class="candle" id="theme-toggle" type="button" aria-pressed="false" title="Switch between light and dark">
+    <svg viewBox="0 0 120 132" width="62" height="68" aria-hidden="true" focusable="false">
+      <path class="flame" d="M54 4c8.5 9.6 12.2 15.7 12.2 21.7a12.2 12.2 0 0 1-24.4 0C41.8 19.7 45.5 13.6 54 4z"/>
+      <path class="core" d="M54 21.5c3 3.5 4.3 5.7 4.3 7.9a4.3 4.3 0 0 1-8.6 0c0-2.2 1.3-4.4 4.3-7.9z"/>
+      <path d="M54 39v15"/>
+      <path d="M40 100V55.5c0-2 6.3-3.7 14-3.7s14 1.7 14 3.7V100"/>
+      <path d="M40 56c0 2 6.3 3.7 14 3.7S68 58 68 56"/>
+      <path d="M61 59.5v13.2a2.6 2.6 0 0 0 5.2 0V58.5"/>
+      <path d="M12 100h84c0 12-9 20-21 20H33c-12 0-21-8-21-20z"/>
+      <path d="M95 104.5a9.5 9.5 0 1 0-1.5-11.8"/>
+      <path d="M30 128h48"/>
+    </svg>
+    <span class="candle-label">Toggle mode<span class="sr-only">, dark theme</span></span>
+  </button>

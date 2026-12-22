@@ -1,0 +1,10 @@
+{%- comment -%}
+  "Companion pages: Research Program, References". Pass pages= (from _annexes), and
+  optionally lead= (the words before the colon) and skip= (the address of a page to leave out).
+{%- endcomment -%}
+{%- capture cp_links -%}
+  {%- for cp in include.pages -%}
+    {%- if cp.url != include.skip -%}, <a href="{{ cp.url | relative_url }}">{{ cp.short_title | default: cp.title | smartify | replace: " ", "&nbsp;" }}</a>{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cp_links != "" -%}<p class="also">{{ include.lead | default: "Companion pages" }}: {{ cp_links | remove_first: ", " }}</p>{%- endif -%}

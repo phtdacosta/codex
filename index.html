@@ -1,27 +1,23 @@
 ---
 layout: default
 ---
-{%- comment -%}
-  Home: every post as a numbered decree, newest first (the oldest is Nº 001).
-  Annexes are not listed here; their post shows how many it has.
-{%- endcomment -%}
+{%- comment -%} Home: what the site is, then every article, newest first. {%- endcomment -%}
+<p class="purpose">{{ site.description | smartify }}</p>
 {%- if site.posts.size > 0 %}
-<ol class="decrees">
+<ul class="list">
   {%- for post in site.posts %}
-  {%- assign post_annexes = site.annexes | where: "parent", post.slug %}
-  <li class="decree">
-    <a class="decree-link" href="{{ post.url | relative_url }}">
-      <span class="d-head"><span class="d-no"><span class="sr-only">Decree </span>Nº&nbsp;{% include decree-no.html n=forloop.rindex %}</span><span class="d-date">Filed <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y·%m·%d" }}</time>{% if post_annexes.size > 0 %}<span class="d-annex">+ {{ post_annexes.size }} {% if post_annexes.size == 1 %}annex{% else %}annexes{% endif %}</span>{% endif %}</span></span>
-      <h2 class="d-title">{{ post.title }}</h2>
-      {%- if post.image %}
-      <span class="plate">{% if forloop.first %}{% include plate-img.html src=post.image alt="" width=1600 height=300 priority=true %}{% else %}{% include plate-img.html src=post.image alt="" width=1600 height=300 lazy=true %}{% endif %}</span>
-      {%- else %}
-      <span class="plate plate--blank" aria-hidden="true"><b>{{ post.title | slice: 0 }}</b></span>
-      {%- endif %}
-    </a>
+  {%- assign companions = site.annexes | where: "parent", post.slug | sort: "annex" %}
+  {%- assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 220 %}
+  <li class="item">
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title | smartify }}</a></h2>
+    {% include meta.html doc=post %}
+    {%- if summary != "" %}
+    <p class="sum">{{ summary | smartify }}</p>
+    {%- endif %}
+    {% include companions.html pages=companions %}
   </li>
   {%- endfor %}
-</ol>
+</ul>
 {%- else %}
-<p class="empty">Nothing filed yet.</p>
+<p class="list">Nothing here yet.</p>
 {%- endif %}

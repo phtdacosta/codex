@@ -1,38 +1,30 @@
 {%- comment -%}
-  The Contents box.
-  · Sections: the <h2>s of include.content, when there are 3 or more (turn off with `toc: false`).
-  · Annexes: pass include.annexes (a post's annexes) to list them after the sections, by letter.
-  · include.style: "numbered" (default: roman numerals, like the § marks in the text),
-    "plain" (the headings carry their own numbering), or "index" (many short sections, e.g. a
-    glossary A–Z, set as a compact thumb index). Annexes choose theirs with `toc_style:`.
+  "On this page": the ## headings of a long text, as links.
+  Shows when there are 3 or more headings and the text takes 5 minutes or more to read.
+  In a post's front matter, `toc: true` always shows it and `toc: false` never does.
+  Pass content=, toc= (the front matter value) and style=:
+  "numbered" (default), "plain" (the headings carry their own numbers) or
+  "index" (many short sections, like a glossary A to Z, set side by side).
 {%- endcomment -%}
 {%- assign toc_parts = include.content | split: '<h2' -%}
 {%- assign toc_count = toc_parts | size | minus: 1 -%}
-{%- assign toc_sections = false -%}
-{%- if toc_count >= 3 and include.toc != false -%}{%- assign toc_sections = true -%}{%- endif -%}
-{%- assign toc_annexes = 0 -%}{%- if include.annexes -%}{%- assign toc_annexes = include.annexes.size -%}{%- endif -%}
+{%- assign toc_words = include.content | strip_html | number_of_words -%}
+{%- assign toc_show = false -%}
+{%- if toc_count >= 3 and toc_words > 800 -%}{%- assign toc_show = true -%}{%- endif -%}
+{%- if include.toc == true and toc_count > 0 -%}{%- assign toc_show = true -%}{%- endif -%}
+{%- if include.toc == false -%}{%- assign toc_show = false -%}{%- endif -%}
 {%- assign toc_style = include.style | default: "numbered" -%}
-{%- if toc_sections or toc_annexes > 0 -%}
-<nav class="contents contents--{{ toc_style }}" aria-label="Contents">
-  {%- if toc_sections %}
-  <span class="meta">Contents</span>
-  <ol class="c-sections">
+{%- if toc_show -%}
+<nav class="toc toc--{{ toc_style }}" aria-labelledby="toc-title">
+  <h2 id="toc-title">On this page</h2>
+  <ol>
   {%- for toc_chunk in toc_parts offset: 1 -%}
     {%- assign toc_inner = toc_chunk | split: '</h2>' | first -%}
     {%- assign toc_open = toc_inner | split: '>' | first -%}
     {%- assign toc_id = toc_open | split: 'id="' | last | split: '"' | first -%}
     {%- assign toc_text = toc_inner | remove_first: toc_open | remove_first: '>' | strip_html | strip %}
-    <li{% if toc_text.size == 1 %} class="is-letter"{% endif %}><a href="#{{ toc_id }}">{{ toc_text }}</a></li>
+    <li{% if toc_style == "index" and toc_text.size == 1 %} class="letter"{% endif %}><a href="#{{ toc_id }}">{% if toc_style == "numbered" %}<span class="n">{{ forloop.index }}</span>{% endif %}<span class="t">{{ toc_text }}</span></a></li>
   {%- endfor %}
   </ol>
-  {%- endif %}
-  {%- if toc_annexes > 0 %}
-  <span class="meta">Annexes</span>
-  <ol class="c-annexes">
-    {%- for toc_annex in include.annexes %}
-    <li><a href="{{ toc_annex.url | relative_url }}" data-annex="{{ toc_annex.annex }}">{{ toc_annex.short_title | default: toc_annex.title }}</a></li>
-    {%- endfor %}
-  </ol>
-  {%- endif %}
 </nav>
 {%- endif -%}

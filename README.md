@@ -1,33 +1,26 @@
 # teo's codex
 
-A hand-built Jekyll theme for GitHub Pages. One quiet column in two inks, lamp-black and
-vermilion, on bone paper. The woodcut candle in the top-right corner is the light/dark
-switch, and dark mode is the reverse print, lit by it. Every post is a numbered decree (the
-oldest is Nº 001). Plain CSS, no build step, no purchased theme.
+A hand-built Jekyll theme for GitHub Pages, kept as small as it can be: one centered column,
+one typeface, ink blue on near-white. The candle at the top of every page is the light/dark
+switch. Plain CSS, no build step, and nothing on the page moves.
 
-## Deploy (GitHub Pages, zero config)
+## Deploy
 
-1. Put these files in a repo (e.g. `teocos/teocos.github.io`, or any repo).
-2. Push to the `main` branch.
-3. **Settings → Pages →** *Deploy from a branch* → `main` / `/ (root)`.
-4. **Custom domain:** the `CNAME` file already contains `teocos.com`. In your DNS,
-   point an `ALIAS`/`ANAME` (or four `A` records) at GitHub Pages and a `CNAME`
-   for `www` → `teocos.github.io`. GitHub's docs list the current IPs.
-5. Tick **Enforce HTTPS** once the cert is issued.
+Push to `main`. GitHub Pages builds the site and serves it at the address in `CNAME`.
 
-GitHub builds the site with the same `github-pages` gem pinned in the `Gemfile`,
-so what you preview locally is what ships.
+First time only: **Settings → Pages →** *Deploy from a branch* → `main` / `/ (root)`, then tick
+**Enforce HTTPS** once the certificate is issued.
 
-## Preview locally
+## Preview on your computer
 
 ```sh
 bundle install
 bundle exec jekyll serve      # http://localhost:4000
 ```
 
-(Analytics only loads in production, so local previews stay clean.)
+Analytics only loads on the real site, so previews stay out of your numbers.
 
-## Write a new entry
+## Write an article
 
 Create `_posts/YYYY-MM-DD-a-slug.md`:
 
@@ -35,103 +28,94 @@ Create `_posts/YYYY-MM-DD-a-slug.md`:
 ---
 title: "Your Title Here"
 date: 2026-10-20
-tags: [engineering, robotics]         # the first tag shows in the docket line
-ref: "optional-reference-code"        # optional; shows as "Ref …"
-image: /assets/img/cover.jpg          # optional plate (local is best); printed in the two inks.
-                                      # put cover.webp next to it and that's what browsers get
-image_alt: "Describe the image"
-image_caption: "Plate 005 — a caption"
-description: "One line for search + social previews."
-# last_modified_at: 2026-11-02        # after a real revision: shows "Revised …" and updates search dates
+description: "One or two sentences: under the title, on the home page, in search and previews."
+tags: [engineering, robotics]         # the Topics after the text, and the /tags/ page
+image: /assets/img/cover.jpg          # optional picture, shown wide (1616 × 640 or close)
+image_alt: "Describe the picture"
+image_caption: "A caption"
+# last_modified_at: 2026-11-02        # after a real revision: shows "Updated …"
+# toc: false                          # never show "On this page" (true: always show it)
 ---
-
-Your opening paragraph. It gets the red drop cap, so start on text.
-
-## First Section
-
-Sections written as `##` get § marks (§ I, § II …).
-A Contents box appears when a post has 3+ sections (`toc: false` hides it).
 ```
 
-The Nº, reading time, tags page, RSS, sitemap, `llms.txt` and Newer/Older links all
-update themselves.
+`##` headings are the sections and `###` headings go inside them. "On this page" appears by
+itself when an article has three or more sections and takes about five minutes to read.
 
-## Annexes (companion documents)
+The home page, reading times, the Topics page, the newer/older links, RSS, the sitemap and
+`llms.txt` all update themselves.
 
-A long piece can carry annexes (its references, a research program, an appendix) that
-belong to it instead of standing as posts of their own. Put each one in
-`_annexes/<the-post's-slug>/<name>.md`:
+## Companion pages
+
+References, a research program or an appendix can belong to an article instead of standing as
+posts of their own. Put each one in `_annexes/<the-article's-slug>/<name>.md`:
 
 ```yaml
 ---
 layout: annex
-title: "Your Title Here: References"  # full title (browser tab, search, social)
-short_title: "References"             # the name shown on the page and in the lists
-parent: a-slug                        # the post's file name without the date and .md
-annex: A                              # its letter
-date: 2026-10-20                      # use the post's date
-description: "One line for search + social previews."
-# toc_style: index                    # for many short sections (a glossary A–Z)
+title: "Your Title Here: References"  # the full title (browser tab, search, previews)
+short_title: "References"             # the name shown on the page
+parent: a-slug                        # the article's file name without the date and .md
+annex: A                              # sets their order: A, B, C
+date: 2026-10-20                      # use the article's date
+description: "One or two sentences."
+# toc_style: index                    # for many short sections (a glossary, A to Z)
 ---
 ```
 
-It's published at `/YYYY/MM/<the-post's-slug>/<name>/`. The post lists it in its Contents
-and again after the text, the home page marks the post "+ 1 annex", and the annex opens
-with "Nº … · Annex A" and a link back. Annexes stay out of the home list, the numbering,
-RSS, the tags page and the Newer/Older links, and appear under their post in `llms.txt`,
-`llms-full.txt` and the sitemap. When an existing post becomes an annex, add its old
-address under `redirect_from:` (see the two Fate annexes): old links keep working, and
-keep their `#anchor`.
+It's published at `/YYYY/MM/<the-article's-slug>/<name>/` and linked from the home page and
+from the end of the article. It stays out of the home list, RSS and Topics. When an existing
+post becomes a companion page, add its old address under `redirect_from:` (see the two Fate
+ones): old links keep working, and keep their `#anchor`.
 
-The two files left in `_posts/` for the old Fate companions are empty stubs marked
-`published: false`. They can be deleted.
+## Change the look or the words
 
-## Speed
+- **Colours and sizes:** `assets/css/style.css`. The colours are the first block. The dark ones
+  are written twice, once for the candle and once for readers whose device is set to dark.
+- **The line under the name** on the home page is `description` in `_config.yml`; the motto at
+  the foot is `tagline` and `tagline_gloss`.
+- **The email box** shows when `newsletter:` in `_config.yml` has the form's IDs. Two optional
+  lines there change its words: `label` ("New entries by email") and `note` ("Now and then. No
+  spam, no noise.").
+- **Ko-fi** is a plain link at the foot. For the floating button, put `{% include kofi.html %}`
+  above `</body>` in `_layouts/default.html`.
+- `founded`, `topics` and the newsletter's `title` and `blurb` in `_config.yml` aren't used by
+  this design.
 
-- **Fonts are self-hosted** in `assets/fonts/` (no Google Fonts requests), cut into
-  alphabets: a page downloads only the pieces its text uses (100–175 KB on most pages).
-  - Headings: *Big Shoulders*, trimmed to the heavy weights the design uses.
-  - Text: *IBM Plex Serif*, IBM's own files, untouched.
-  - Labels (the uppercase lines: strip, docket, dates, captions, footer) and code:
-    *Codex Mono*, which is **Monaspace Krypton** by GitHub Next, trimmed to the Latin
-    alphabets. It is renamed because Monaspace's licence reserves its name for unaltered
-    copies.
-  - The licences are next to the fonts (`OFL-*.txt`); all three are SIL Open Font License.
-- **Plates as WebP.** Any plate gets served as WebP when a `.webp` file with the same name
-  sits next to it (`moirai.png` → `moirai.webp`); nothing else changes, and social cards keep
-  the original file. `prometheus.webp` is already there (97 KB instead of the JPEG).
-  To make one: [squoosh.app](https://squoosh.app) → WebP, quality about 80, width 1280; or
-  `cwebp -q 80 -resize 1280 0 moirai.png -o moirai.webp`.
-- **Ko-fi's Support button** loads once the reader scrolls half a screen (or when the
-  browser is idle, on pages too short to scroll), so its script, frame and font never hold
-  up the first paint. **Google Analytics** loads after the page has finished loading; the
-  page view is still counted.
+## Worth keeping when you change something
+
+- Text contrast of at least 7:1 in both modes, and underlined links.
+- Buttons, menus and the contents list at least 44 px tall.
+- Lines of about 65 characters, sizes in `rem`, one `h1` a page.
+- Nothing that moves, follows the scroll or covers the text.
+
+## Fonts and pictures
+
+- **Brygada 1918** sets everything. It's self-hosted in `assets/fonts/` and split by alphabet: a
+  page loads two files (48 KB), and one more (10 to 33 KB) for Greek or less common accents.
+- **Codex Mono** is for code only. It's Monaspace Krypton trimmed to the Latin alphabet, and
+  renamed because its licence reserves the name for unaltered copies.
+- Both are under the SIL Open Font License; the licences are next to the fonts (`OFL-*.txt`).
+- **WebP:** when `cover.webp` sits next to `cover.png`, browsers get the lighter file and social
+  previews keep the original. To make one: [squoosh.app](https://squoosh.app), WebP, quality
+  about 80, width 1280.
 
 ## Search and AI answers
 
-- `head.html` writes the description, canonical address, Open Graph and X cards (with
-  reading time), citation tags for reference managers, and one JSON-LD graph: the site, you
-  (with your X and GitHub), the blog, each entry with its annexes, breadcrumbs, and the
-  About page as your profile.
-- `llms.txt` is a guide for AI search: every entry with its dates, reading time, a deep
-  link to each section, and its annexes. `llms-full.txt` is the full text with headings,
-  lists and links kept.
-- Dates are marked up (`<time>`), every section heading keeps a stable `#anchor`, and
-  `robots.txt` stays yours.
+- `_includes/head.html` writes the description, canonical address, social cards, citation tags
+  and structured data (the site, you, each article with its companion pages, breadcrumbs).
+- `llms.txt` lists every article with its sections for AI search; `llms-full.txt` is the full
+  text. Every section heading keeps a stable `#anchor`.
 
 ## What's where
 
-- `_config.yml` — identity, links, newsletter, the founding year in the strip (`founded`), the motto's gloss.
-- `assets/css/style.css` — the whole design system, plain CSS (tokens at the top).
-- `_includes/lamp.html` — the candle (theme switch). `header.html` — the top strip.
-  `footer.html` — the motto line. `head.html` — SEO / Open Graph / JSON-LD.
-  `toc.html` — the Contents box. `decree-no.html` — the Nº numbers.
-  `annexes.html` — a post's annexes after its text. `newsletter.html` — the Google Forms box.
-  `plate-img.html` — a plate, with its WebP when there is one. `kofi.html`, `analytics.html`
-  — the two scripts, deferred. `plain-text.html` — the text conversion for `llms-full.txt`.
-- `_layouts/` — `default`, `post`, `annex`, `page`, `redirect` (old addresses), `none` (plain text files).
-- `assets/fonts/` — the three families and their licences.
-- `assets/favicon.ico` — the tab icon. `assets/img/og-default.png` — the default social-share card.
+- `_layouts/`: `default` (the frame), `post`, `annex` (companion pages), `page` (About),
+  `redirect` (old addresses), `none` (plain text files).
+- `_includes/`: `header`, `candle`, `footer`, `newsletter`, `meta` (the date line), `cover`,
+  `plate-img` (a picture and its WebP), `toc` ("On this page"), `companions`, `head`,
+  `analytics`, `plain-text` (for `llms-full.txt`), `kofi` (unused, see above).
+- `index.html` is the home page, `tags/index.html` is Topics, `404.html` is "Page not found".
+- `assets/favicon.ico` is the tab icon. `assets/img/og-default.png` is the picture that shows when
+  someone shares a page that has none of its own.
 
-`theme: null` in `_config.yml` keeps GitHub's default theme (Primer) out of the build;
-its own stylesheet would otherwise be built to the same address as this one.
+`theme: null` in `_config.yml` keeps GitHub's default theme out of the build; its stylesheet
+would otherwise land on the same address as this one.

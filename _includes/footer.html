@@ -1,12 +1,26 @@
-<footer class="colophon">
-  <div class="wrap">
-    <div class="foot">
-      <p class="motto"><span class="la" lang="la">{{ site.tagline | capitalize }}</span>{% if site.tagline_gloss %}<span class="gloss">{{ site.tagline_gloss }}</span>{% endif %}</p>
-      <p class="foot-meta">© {{ 'now' | date: "%Y" }} {{ site.author.name }}
-        {%- if site.email and site.email != "" %}<span class="s">·</span><a href="mailto:{{ site.email }}">Email</a>{% endif -%}
-        <span class="s">·</span><a href="https://github.com/{{ site.social.github }}" rel="me noopener" target="_blank">GitHub</a>
-        {%- if site.twitter.username %}<span class="s">·</span><a href="https://x.com/{{ site.twitter.username }}" rel="me noopener" target="_blank">X</a>{% endif -%}
-        <span class="s">·</span><a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
-    </div>
-  </div>
+{%- comment -%}
+  The foot of every page: the email box, the links and the motto.
+  Everything here comes from _config.yml. Ko-fi is a plain link; to bring its floating button
+  back, add an include of kofi.html above </body> in _layouts/default.html.
+{%- endcomment -%}
+<footer class="foot">
+  {% include newsletter.html %}
+  <nav class="links" aria-label="Elsewhere">
+    {%- if site.twitter.username %}
+    <a href="https://x.com/{{ site.twitter.username }}" rel="me noopener">X</a>
+    {%- endif %}
+    {%- if site.social.github %}
+    <a href="https://github.com/{{ site.social.github }}" rel="me noopener">GitHub</a>
+    {%- endif %}
+    {%- if site.email and site.email != "" %}
+    <a href="mailto:{{ site.email }}">Email</a>
+    {%- endif %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    {%- if site.kofi and site.kofi != "" %}
+    <a href="https://ko-fi.com/{{ site.kofi }}" rel="noopener">Support on Ko-fi</a>
+    {%- endif %}
+  </nav>
+  {%- if site.tagline %}
+  <p class="motto"><i lang="la">{{ site.tagline }}</i>{% if site.tagline_gloss %}, {{ site.tagline_gloss }}{% endif %}</p>
+  {%- endif %}
 </footer>

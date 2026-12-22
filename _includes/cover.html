@@ -1,0 +1,20 @@
+{%- comment -%}
+  A post's picture and its caption, from the front matter (image, image_alt, image_caption).
+  All covers share one wide shape, so taller pictures are cropped top and bottom.
+  Captions that begin "Plate 001 — …" are shown without that number. Pass doc=.
+{%- endcomment -%}
+{%- if include.doc.image -%}
+{%- assign cv_alt = include.doc.image_alt | default: include.doc.title | escape -%}
+{%- assign cv_cap = include.doc.image_caption -%}
+{%- assign cv_parts = cv_cap | split: " — " -%}
+{%- if cv_parts.size > 1 and cv_parts[0] contains "Plate " -%}
+  {%- assign cv_lead = cv_parts[0] | append: " — " -%}
+  {%- assign cv_cap = cv_cap | remove_first: cv_lead -%}
+{%- endif -%}
+<figure class="cover">
+  {% include plate-img.html src=include.doc.image alt=cv_alt width=1616 height=640 priority=true %}
+  {%- if cv_cap and cv_cap != "" %}
+  <figcaption>{{ cv_cap | smartify }}</figcaption>
+  {%- endif %}
+</figure>
+{%- endif -%}

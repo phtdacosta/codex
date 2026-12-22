@@ -1,0 +1,8 @@
+{%- comment -%}
+  The date line: "28 August 2026, 28 minute read. Updated 26 September 2026".
+  Pass doc= (a post or companion page); full=true adds the update date.
+{%- endcomment -%}
+{%- assign m_words = include.doc.content | strip_html | number_of_words -%}
+{%- assign m_min = m_words | divided_by: 200.0 | ceil -%}{%- if m_min < 1 -%}{%- assign m_min = 1 -%}{%- endif -%}
+<p class="meta"><time datetime="{{ include.doc.date | date_to_xmlschema }}">{{ include.doc.date | date: "%-d %B %Y" | replace: " ", "&nbsp;" }}</time>, {{ m_min }}&nbsp;minute&nbsp;read
+{%- if include.full and include.doc.last_modified_at %}. Updated <time datetime="{{ include.doc.last_modified_at | date_to_xmlschema }}">{{ include.doc.last_modified_at | date: "%-d %B %Y" | replace: " ", "&nbsp;" }}</time>{% endif %}</p>
