@@ -2,43 +2,41 @@
 layout: post
 title: "The Promethean C(o)urse of Diminishing Returns"
 date: 2026-07-18
-ref: "2078525057199174077"
+last_modified_at: 2026-12-22   # shown as "Updated"
 tags: [philosophy, technology, ethics]
-description: "Diogenes against Aeschylus — was Prometheus' fire a gift or the first dependency? On technique without virtue, and the e/acc way through."
-# Cover image. Recommended: download the file and host it locally, e.g.
-#   image: /assets/img/prometheus.jpg
-# to avoid hotlinking an external CDN. Using the source image for now:
+description: "Was the fire of Prometheus a gift, or our first dependency? Diogenes against Aeschylus on technique without virtue, and the e/acc way through."
 image: "/assets/img/prometheus.jpg"
-image_alt: "Attic black-figure vase depicting Prometheus bound, an eagle at his liver"
-image_caption: "Plate 001 — Prometheus bound, Attic black-figure"
-image_priority: true          # hero is the LCP element -> fetchpriority=high
-source: "https://x.com/phteocos/status/2078525057199174077"
+image_width: 2000
+image_height: 800
+image_alt: "Prometheus in silhouette, chained to a rock and looking up at an eagle with its wings spread, half in light and half in dark"
+image_caption: "Prometheus bound"
+source: "https://x.com/phteocos/status/2078525057199174077"   # first posted on X (not shown on the page)
 ---
 
-After receiving the fire of Prometheus, men first gathered in cities so they would not suffer the ills of outside, raw nature. Yet once gathered, they turned and committed all sorts of ills against each other — the worst atrocities — as if that had been the purpose of their gathering all along. This Promethean humanity, powered by technique, reason, and genius, is not only more violent than its former state but also, paradoxically, weaker and softer.
+After receiving the fire of Prometheus, says Diogenes the Cynic, men first gathered in cities to escape the dangers outside. Yet once there, they turned on each other and committed every kind of wrong, even the worst atrocities, as if that had been their purpose all along. This Promethean humanity, powered by technique, reason, and genius, is more violent than it was before the fire and also, paradoxically, weaker and softer.
 
-This critique, famously preserved by the Cynic Diogenes (Dio Chrysostom, *Discourse 6*), runs contrary to Aeschylus' traditional view in *Prometheus Bound*, which idealized the Titan as mankind's heroic savior. Where Aeschylus saw liberation through technology, Diogenes saw the origins of human corruption.
+Dio Chrysostom preserves this critique in *Discourse 6*. It goes against the traditional view in Aeschylus' *Prometheus Bound*, where the Titan is mankind's heroic savior. Aeschylus saw technology setting men free. Diogenes saw in it the beginning of their corruption.
 
 ## The Illusion of the Gift
 
-The discovery and the gift of the Olympian fire were the starting point for the debility and futility of men.
+The weakness and frivolity of men began with the discovery and the gift of the Olympian fire.
 
-Contrary to Aeschylus' portrayal, Zeus certainly did not hate men, nor did he deny them any good. Zeus had nothing to do with the worsened human condition, nor did he curse humanity because of Prometheus' transgression; rather, it was humanity itself — accepting a gift stolen from Heaven — that cursed itself.
+Contrary to Aeschylus' portrayal, Zeus certainly did not hate men, nor did he deny them any good. He had nothing to do with the worsening of the human condition, and he did not curse men for Prometheus' transgression. Humanity cursed itself by accepting a gift stolen from Heaven.
 
-The cunning of men in discovering and conceiving so many inventions was of comparatively little benefit to their lives in subsequent times. This is not because reason failed us, but because men do not use their intelligence to promote virtue and justice; they use it to chase pleasure.
+The cunning that men put into so many discoveries and inventions was of comparatively little benefit to later generations. Reason did not fail us. Men have the intelligence to promote virtue and justice, and they use it to chase pleasure.
 
 ## The Trap of Pleasure and Providence
 
-And so, seeking pleasure above everything, their lives became less pleasant and more tiring. While imagining they are acting with providence toward their own interests, they perish — miserably — from the sheer excess of concern and foresight.
+And so, seeking pleasure above everything, men make their lives less pleasant and more tiring. They imagine they are providing for themselves, and they perish miserably from too much worry and foresight.
 
 > Worrying too much about providence and planning is the root cause of all the anxiety and tiredness of civilized life.
 
-Therefore, with all justice, it is said that providence — *Promētheús* (from *πρό*, "before," and *μανθάνω*, "to think") — was bound to a rock, its liver devoured by the eagle.
+So it is rightly said that providence (*Promētheús*, from *πρό*, "before," and *μανθάνω*, "to learn") was bound to a rock, its liver devoured by the eagle.
 
-## The Blindspot of Technique
+## The Blind Spot of Technique {#the-blindspot-of-technique}
 
-This is precisely the problem Plato identifies in *Protagoras*. Prometheus gave humanity the technical arts needed for survival, but he could not give us the civic art. Politics, justice, and the ability to truly live together belonged to Zeus alone. Without them, our technical brilliance becomes little more than increasingly sophisticated weapons turned against one another.
+Plato identifies the same problem in the *Protagoras*. Prometheus gave us the technical arts we needed to survive, but he could not give us the civic art. Politics, justice, and the ability to live together belonged to Zeus alone. Without them, our technical brilliance amounts to little more than better and better weapons to turn on one another.
 
-Technology has now morphed into an essential drug — a dependency we cannot shake. We are hooked on the very tool we engineered. But as much as this drug expands our physical sovereignty over the universe, a glaring question remains: could we ever use our Promethean prowess to *art-ificially* craft an equally, or more, virtuous form of the Olympian-bound Politics?
+Technology has become an essential drug, a dependency we cannot shake. We are hooked on a tool we engineered ourselves, one that extends our physical sovereignty over the universe. But could we ever use our Promethean prowess to *art-ificially* craft a form of Politics as virtuous as the one bound to Olympus, or more so?
 
-In 2026 we have proven we literally have the genius to build every hammer we might need — yet we still lack the wisdom to see that our toughest ontological shortcomings are not faced like nails. **You already have access to what was reserved to Zeus for two millennia. You just have to order your free will toward its proper exercise.**
+By 2026 we have proven that we have the genius to build every hammer we might need. We still lack the wisdom to see that our toughest ontological shortcomings are not nails. **You already have access to what was reserved to Zeus for two millennia. You just have to order your free will toward its proper exercise.**

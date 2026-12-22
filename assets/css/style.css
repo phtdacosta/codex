@@ -113,7 +113,7 @@ a.name:hover,.menu a:hover{text-decoration:underline;text-decoration-thickness:1
 .head .meta{margin-top:14px}
 .lede{max-width:27em;margin-top:18px;font-weight:700;text-wrap:pretty}
 .cover{margin-top:34px}
-.cover img{width:100%;aspect-ratio:1616/640;object-fit:cover}
+.cover img{width:100%;aspect-ratio:5/2;object-fit:cover}
 figcaption{margin-top:10px;color:var(--soft);text-wrap:pretty}
 
 /* ---- "On this page" ---- */

@@ -6,9 +6,9 @@ switch. Plain CSS, no build step, and nothing on the page moves.
 
 ## Deploy
 
-Push to `main`. GitHub Pages builds the site and serves it at the address in `CNAME`.
+Push to `master`. GitHub Pages builds the site and serves it at the address in `CNAME`.
 
-First time only: **Settings → Pages →** *Deploy from a branch* → `main` / `/ (root)`, then tick
+First time only: **Settings → Pages →** *Deploy from a branch* → `master` / `/ (root)`, then tick
 **Enforce HTTPS** once the certificate is issued.
 
 ## Preview on your computer
@@ -30,8 +30,10 @@ title: "Your Title Here"
 date: 2026-10-20
 description: "One or two sentences: under the title, on the home page, in search and previews."
 tags: [engineering, robotics]         # the Topics after the text, and the /tags/ page
-image: /assets/img/cover.jpg          # optional picture, shown wide (1616 × 640 or close)
-image_alt: "Describe the picture"
+image: /assets/img/cover.jpg          # optional picture, 2000 × 800 (5:2)
+image_width: 2000                     # its size in pixels, for link previews
+image_height: 800
+image_alt: "Describe the picture"     # for people who can't see it, and for image search
 image_caption: "A caption"
 # last_modified_at: 2026-11-02        # after a real revision: shows "Updated …"
 # toc: false                          # never show "On this page" (true: always show it)
@@ -77,13 +79,10 @@ ones): old links keep working, and keep their `#anchor`.
   `_includes/candle.html`.
 - **The line at the top of the home page** is `description` in `_config.yml`; the motto at the
   foot is `tagline` and `tagline_gloss`.
-- **The email box** shows when `newsletter:` in `_config.yml` has the form's IDs. Two optional
-  lines there change its words: `label` ("New entries by email") and `note` ("Now and then. No
-  spam, no noise.").
+- **The email box** shows when `newsletter:` in `_config.yml` has the form's IDs. The `label` and
+  `note` lines there change its words.
 - **Ko-fi** is a plain link at the foot. For the floating button, put `{% include kofi.html %}`
   above `</body>` in `_layouts/default.html`.
-- `founded`, `topics` and the newsletter's `title` and `blurb` in `_config.yml` aren't used by
-  this design.
 
 ## Worth keeping when you change something
 
@@ -102,8 +101,9 @@ ones): old links keep working, and keep their `#anchor`.
   renamed for the same reason.
 - Both are under the SIL Open Font License; the licenses are next to the fonts (`OFL-*.txt`).
 - **WebP:** when `cover.webp` sits next to `cover.png`, browsers get the lighter file and social
-  previews keep the original. To make one: [squoosh.app](https://squoosh.app), WebP, quality
-  about 80, width 1280.
+  previews keep the original. To make one: [squoosh.app](https://squoosh.app), WebP, width 1440,
+  quality 90 or more (soft gradients show bands below that). When you replace a picture, replace
+  both files.
 
 ## Search and AI answers
 
@@ -111,6 +111,8 @@ ones): old links keep working, and keep their `#anchor`.
   and structured data (the site, you, each article with its companion pages, breadcrumbs).
 - `llms.txt` lists every article with its sections for AI search; `llms-full.txt` is the full
   text. Every section heading keeps a stable `#anchor`.
+- Google Search Console and Bing Webmaster Tools: paste their codes under `webmaster_verify` in
+  `_config.yml`, then submit `/sitemap.xml` there.
 
 ## What's where
 
@@ -120,8 +122,10 @@ ones): old links keep working, and keep their `#anchor`.
   `plate-img` (a picture and its WebP), `toc` ("On this page"), `companions`, `head`,
   `analytics`, `plain-text` (for `llms-full.txt`), `kofi` (unused, see above).
 - `index.html` is the home page, `tags/index.html` is Topics, `404.html` is "Page not found".
-- `assets/favicon.ico` is the tab icon. `assets/img/og-default.png` is the picture that shows when
-  someone shares a page that has none of its own.
+- `assets/favicon.svg` is the tab icon (it follows light and dark), `favicon.ico` the same for older
+  browsers and `apple-touch-icon.png` the one for phone home screens.
+- `assets/img/og-default.png` is the picture that shows when someone shares a page that has none of
+  its own.
 
 `theme: null` in `_config.yml` keeps GitHub's default theme out of the build; its stylesheet
 would otherwise land on the same address as this one.

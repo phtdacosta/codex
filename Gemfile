@@ -9,8 +9,7 @@ gem "github-pages", group: :jekyll_plugins
 group :jekyll_plugins do
   gem "jekyll-feed"
   gem "jekyll-sitemap"
-  gem "jekyll-paginate"
-  gem "jekyll-redirect-from"   # old annex addresses → their new home
+  gem "jekyll-redirect-from"   # old addresses of the companion pages
 end
 
 # Local preview server.

@@ -2,8 +2,7 @@
 title:        "teo's codex"
 tagline:      "gradatim per vitam"
 tagline_gloss: "step by step through life"   # the motto's translation, in the footer
-founded:      "MMXXVI"                        # the founding year, in the top strip
-description:  "Essays and experiments on programming, engineering, robotics, defense, philosophy, and entrepreneurship — kept as a codex by teo."
+description:  "Essays and experiments on programming, engineering, robotics, defense, philosophy, and entrepreneurship, by teo."
 url:          "https://teocos.com"
 baseurl:      ""
 lang:         "en"
@@ -17,10 +16,9 @@ author:
 twitter:
   username: "phteocos"
 social:
-  github:   "phtdacosta"    # ← update to your GitHub username if different
-  twitter:  "phteocos"
-email:      ""              # optional — shown in the footer if set
-kofi:       "teocos"        # Ko-fi username (the floating button uses the site's red, #a51d0e)
+  github:   "phtdacosta"
+email:      ""              # optional: shown in the footer if set
+kofi:       "teocos"        # Ko-fi username, for "Support on Ko-fi" in the footer
 google_analytics: "G-LR2601DRCQ"
 og_image:   "/assets/img/og-default.png"
 
@@ -35,19 +33,19 @@ og_image:   "/assets/img/og-default.png"
 # The box stays hidden until BOTH IDs below are filled in with real values.
 newsletter:
   enabled:  true
-  form_id: 1FAIpQLSfgbBqe31seXZ6pvlOdwTeRUBDyRrOAlRqwIzJY5IPKe9aJXg
-  entry_id: entry.279120078
-  # form_id:  "YOUR_FORM_ID"
-  # entry_id: "entry.YOUR_ENTRY_ID"
-  title:    "The dispatch"
-  blurb:    "New entries, now and then — no spam, no noise."
+  form_id:  "1FAIpQLSfgbBqe31seXZ6pvlOdwTeRUBDyRrOAlRqwIzJY5IPKe9aJXg"
+  entry_id: "entry.279120078"
+  # label:  "New entries by email"               # the words above the box
+  # note:   "Now and then. No spam, no noise."   # the words under it
 
-# Search-engine verification — paste tokens when you claim the site (optional)
+# ── search engines ────────────────────────────────────────────
+# Claim the site in each one, choose the "HTML tag" method and paste the code here.
+# Then submit https://teocos.com/sitemap.xml there.
 webmaster_verify:
-  google:   ""    # Google Search Console
-  bing:     ""    # Bing Webmaster Tools
+  google:   ""    # Google Search Console: search.google.com/search-console
+  bing:     ""    # Bing Webmaster Tools: bing.com/webmasters
 
-# topics surfaced on the About page / used as suggested tags
+# What the site is about, for search engines (structured data) and llms.txt
 topics:
   - programming
   - engineering
@@ -69,7 +67,7 @@ kramdown:
 
 permalink: /:year/:month/:title/
 
-# Annexes: companion documents attached to a post, e.g. its references.
+# Companion pages: documents attached to a post, e.g. its references.
 # Each lives in _annexes/<the-post's-slug>/<name>.md and is published under
 # the post's address (/:year/:month/<the-post's-slug>/<name>/). See README.
 collections:

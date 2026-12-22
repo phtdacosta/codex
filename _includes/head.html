@@ -24,7 +24,7 @@
 {%- if page.image -%}{%- assign og_w = page.image_width -%}{%- assign og_h = page.image_height -%}
 {%- else -%}{%- assign og_w = 1200 -%}{%- assign og_h = 630 -%}{%- endif -%}
 {%- if is_article -%}{%- assign og_type = "article" -%}{%- else -%}{%- assign og_type = "website" -%}{%- endif -%}
-{%- assign lang_og = site.lang | replace: "-", "_" -%}
+{%- assign lang_og = site.lang | replace: "-", "_" -%}{%- if lang_og == "en" -%}{%- assign lang_og = "en_US" -%}{%- endif -%}
 {%- assign wcount = page.content | strip_html | number_of_words -%}
 {%- assign rmin = wcount | divided_by: 200.0 | ceil -%}{%- if rmin < 1 -%}{%- assign rmin = 1 -%}{%- endif -%}
 <head>
@@ -46,12 +46,6 @@
 <meta name="google-site-verification" content="{{ site.webmaster_verify.google }}">{% endif %}
 {%- if site.webmaster_verify.bing and site.webmaster_verify.bing != "" %}
 <meta name="msvalidate.01" content="{{ site.webmaster_verify.bing }}">{% endif %}
-<link rel="alternate" hreflang="{{ site.lang }}" href="{{ canonical }}">
-<link rel="alternate" hreflang="x-default" href="{{ canonical }}">
-{%- if paginator %}
-{%- if paginator.previous_page %}<link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">{% endif %}
-{%- if paginator.next_page %}<link rel="next" href="{{ paginator.next_page_path | absolute_url }}">{% endif %}
-{%- endif %}
 
 {%- comment -%} ---- theme color (both schemes) + flash-free bootstrap ---- {%- endcomment -%}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6">
@@ -108,8 +102,8 @@
 {%- endif %}
 {%- endif %}
 
-{%- comment -%} ---- JSON-LD (values via | jsonify for safe escaping). A post with annexes lists them as
-     hasPart; an annex is part of its post, and its breadcrumb runs Home → post → annex. ---- {%- endcomment -%}
+{%- comment -%} ---- JSON-LD (values via | jsonify for safe escaping). A post lists its companion pages
+     as hasPart; a companion page is part of its post, and its breadcrumb runs Home → post → page. ---- {%- endcomment -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -173,7 +167,7 @@
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
       "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
       "inLanguage": {{ site.lang | jsonify }},
-      "image": { "@type": "ImageObject", "url": {{ og_image | jsonify }}{% if page.image_caption %}, "caption": {{ page.image_caption | jsonify }}{% endif %} },
+      "image": { "@type": "ImageObject", "url": {{ og_image | jsonify }}{% if og_w and og_h %}, "width": {{ og_w }}, "height": {{ og_h }}{% endif %}{% if page.image_caption %}, "caption": {{ page.image_caption | jsonify }}{% endif %} },
       "author": { "@id": {{ site.url | append: "/#person" | jsonify }} },
       "isAccessibleForFree": true,
       "copyrightHolder": { "@id": {{ site.url | append: "/#person" | jsonify }} },
@@ -218,8 +212,9 @@
 </script>
 
 {%- comment -%} ---- icons ---- {%- endcomment -%}
-<link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="any">
-<link rel="apple-touch-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+<link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
 
 {%- comment -%} ---- feeds ---- {%- endcomment -%}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">

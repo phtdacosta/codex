@@ -2,31 +2,30 @@
 layout: none
 permalink: /llms-full.txt
 ---
-# {{ site.title }} — Full Text
+# {{ site.title }}: full text
 
 > {{ site.description }}
 
-This file contains the complete text of every entry, concatenated for AI retrieval and
-grounding, with headings kept and web links shown in brackets; an entry's annexes
-(companion documents) follow it. Author: {{ site.author.name }}. Source: {{ site.url }}/.
-Please attribute quotations to "{{ site.title }}" with a link to the entry URL.
+The complete text of every article, newest first, each followed by its companion pages.
+Headings are kept and web links are shown in brackets. Author: {{ site.author.name }}. Source: {{ site.url }}/
+Please credit quotations to "{{ site.title }}" and link to the page.
 {% for post in site.posts %}
 ================================================================================
 # {{ post.title }}
-Published: {{ post.date | date: "%Y-%m-%d" }}{% if post.last_modified_at %} (revised {{ post.last_modified_at | date: "%Y-%m-%d" }}){% endif %}
+Published: {{ post.date | date: "%Y-%m-%d" }}{% if post.last_modified_at %} (updated {{ post.last_modified_at | date: "%Y-%m-%d" }}){% endif %}
 URL: {{ post.url | absolute_url }}
-{% if post.tags %}Tags: {{ post.tags | join: ", " }}{% endif %}
+{% if post.tags %}Topics: {{ post.tags | join: ", " }}{% endif %}
 {% if post.description %}Summary: {{ post.description | strip_html | normalize_whitespace }}{% endif %}
 --------------------------------------------------------------------------------
 
 {% include plain-text.html html=post.content %}
-{% assign post_annexes = site.annexes | where: "parent", post.slug | sort: "annex" %}{% for annex in post_annexes %}
+{% assign post_pages = site.annexes | where: "parent", post.slug | sort: "annex" %}{% for cpage in post_pages %}
 --------------------------------------------------------------------------------
-# Annex {{ annex.annex }} to "{{ post.title }}": {{ annex.short_title | default: annex.title }}
-URL: {{ annex.url | absolute_url }}
-{% if annex.description %}Summary: {{ annex.description | strip_html | normalize_whitespace }}{% endif %}
+# {{ cpage.short_title | default: cpage.title }} (companion page to "{{ post.title }}")
+URL: {{ cpage.url | absolute_url }}
+{% if cpage.description %}Summary: {{ cpage.description | strip_html | normalize_whitespace }}{% endif %}
 --------------------------------------------------------------------------------
 
-{% include plain-text.html html=annex.content %}
+{% include plain-text.html html=cpage.content %}
 {% endfor %}
 {% endfor %}
