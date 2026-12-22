@@ -1,22 +1,17 @@
 {%- comment -%}
-  The top of every page: the candle (the light/dark switch), the site's name and the menu.
+  The top of every page: the site's name on the left, the menu and the candle (the light/dark
+  switch) on the right.
   On the home page the name is the main heading; elsewhere it links home.
 {%- endcomment -%}
 <header class="top" id="top">
-  {% include candle.html %}
   {%- if page.url == "/" %}
   <h1 class="name">{{ site.title | smartify }}</h1>
-  <nav class="menu" aria-label="Main">
-    <a href="{{ '/' | relative_url }}" aria-current="page">Articles</a>
-    <a href="{{ '/about/' | relative_url }}">About</a>
-  </nav>
   {%- else %}
-  <div class="bar">
-    <a class="name" href="{{ '/' | relative_url }}">{{ site.title | smartify }}</a>
-    <nav class="menu" aria-label="Main">
-      <a href="{{ '/' | relative_url }}">Articles</a>
-      <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a>
-    </nav>
-  </div>
+  <a class="name" href="{{ '/' | relative_url }}">{{ site.title | smartify }}</a>
   {%- endif %}
+  <nav class="menu" aria-label="Main">
+    <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Articles</a>
+    <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a>
+  </nav>
+  {% include candle.html %}
 </header>

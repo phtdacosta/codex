@@ -53,7 +53,7 @@
 {%- if paginator.next_page %}<link rel="next" href="{{ paginator.next_page_path | absolute_url }}">{% endif %}
 {%- endif %}
 
-{%- comment -%} ---- theme colour (both schemes) + flash-free bootstrap ---- {%- endcomment -%}
+{%- comment -%} ---- theme color (both schemes) + flash-free bootstrap ---- {%- endcomment -%}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12110f">
 <script>(function(){try{var t=localStorage.getItem('codex-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -226,10 +226,8 @@
 <link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | absolute_url }}">
 
 {%- comment -%} ---- fonts: self-hosted (declared in style.css); preload the ones every page starts with ---- {%- endcomment -%}
-<link rel="preload" href="{{ '/assets/fonts/brygada-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-{%- if is_article %}
-<link rel="preload" href="{{ '/assets/fonts/brygada-latin-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-{%- endif %}
+<link rel="preload" href="{{ '/assets/fonts/codex-serif.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/codex-serif-bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 {%- if site.github.build_revision -%}{%- assign cssver = site.github.build_revision -%}{%- else -%}{%- assign cssver = site.time | date: '%s' -%}{%- endif -%}
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ cssver }}">

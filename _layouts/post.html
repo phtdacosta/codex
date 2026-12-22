@@ -7,10 +7,10 @@ layout: default
 <article>
   <header class="head">
     <h1 class="title">{{ page.title | smartify }}</h1>
+    {% include meta.html doc=page full=true %}
     {%- if page.description %}
     <p class="lede">{{ page.description | smartify }}</p>
     {%- endif %}
-    {% include meta.html doc=page full=true %}
   </header>
   {% include cover.html doc=page %}
   {% include toc.html content=content toc=page.toc style=page.toc_style %}

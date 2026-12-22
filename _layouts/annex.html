@@ -18,10 +18,10 @@ layout: default
     <p class="part-of">Goes with <a href="{{ parent.url | relative_url }}">{{ parent.title | smartify }}</a></p>
     {%- endif %}
     <h1 class="title">{{ page.short_title | default: page.title | smartify }}</h1>
+    {% include meta.html doc=page full=true %}
     {%- if page.description %}
     <p class="lede">{{ page.description | smartify }}</p>
     {%- endif %}
-    {% include meta.html doc=page full=true %}
   </header>
   {% include cover.html doc=page %}
   {% include toc.html content=content toc=page.toc style=toc_style %}

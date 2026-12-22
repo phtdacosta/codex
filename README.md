@@ -1,8 +1,8 @@
 # teo's codex
 
-A hand-built Jekyll theme for GitHub Pages, kept as small as it can be: one centered column,
-one typeface, ink blue on near-white. The candle at the top of every page is the light/dark
-switch. Plain CSS, no build step, and nothing on the page moves.
+A hand-built Jekyll theme for GitHub Pages, kept as small as it can be: large type in one
+typeface, ink blue on near-white, everything lined up on the left. The candle at the top right
+is the light/dark switch. Plain CSS, no build step, and nothing on the page moves.
 
 ## Deploy
 
@@ -69,10 +69,12 @@ ones): old links keep working, and keep their `#anchor`.
 
 ## Change the look or the words
 
-- **Colours and sizes:** `assets/css/style.css`. The colours are the first block. The dark ones
+- **Colors and sizes:** `assets/css/style.css`. The colors are the first block. The dark ones
   are written twice, once for the candle and once for readers whose device is set to dark.
-- **The line under the name** on the home page is `description` in `_config.yml`; the motto at
-  the foot is `tagline` and `tagline_gloss`.
+- **The name, the menu and the candle** are in `_includes/header.html` and
+  `_includes/candle.html`.
+- **The line at the top of the home page** is `description` in `_config.yml`; the motto at the
+  foot is `tagline` and `tagline_gloss`.
 - **The email box** shows when `newsletter:` in `_config.yml` has the form's IDs. Two optional
   lines there change its words: `label` ("New entries by email") and `note` ("Now and then. No
   spam, no noise.").
@@ -83,18 +85,20 @@ ones): old links keep working, and keep their `#anchor`.
 
 ## Worth keeping when you change something
 
-- Text contrast of at least 7:1 in both modes, and underlined links.
+- Text contrast of at least 7:1 in both modes, and underlined links in the text.
 - Buttons, menus and the contents list at least 44 px tall.
 - Lines of about 65 characters, sizes in `rem`, one `h1` a page.
 - Nothing that moves, follows the scroll or covers the text.
 
 ## Fonts and pictures
 
-- **Brygada 1918** sets everything. It's self-hosted in `assets/fonts/` and split by alphabet: a
-  page loads two files (48 KB), and one more (10 to 33 KB) for Greek or less common accents.
+- **Codex Serif** sets everything. It's Averia Serif Libre by Dan Sayers, made lighter and given
+  the accented letters and arrows it lacked, and renamed because its license reserves the name
+  for the original. Four files in `assets/fonts/`, about 30 KB each: a page loads regular and
+  bold, and the italics when it uses them. Greek falls back to the reader's own serif font.
 - **Codex Mono** is for code only. It's Monaspace Krypton trimmed to the Latin alphabet, and
-  renamed because its licence reserves the name for unaltered copies.
-- Both are under the SIL Open Font License; the licences are next to the fonts (`OFL-*.txt`).
+  renamed for the same reason.
+- Both are under the SIL Open Font License; the licenses are next to the fonts (`OFL-*.txt`).
 - **WebP:** when `cover.webp` sits next to `cover.png`, browsers get the lighter file and social
   previews keep the original. To make one: [squoosh.app](https://squoosh.app), WebP, quality
   about 80, width 1280.
