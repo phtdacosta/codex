@@ -89,9 +89,14 @@ main{margin-top:clamp(32px,4.5vw,56px)}
 .menu a{padding:11px 0;text-decoration:none}
 a.name:hover,.menu a:hover{text-decoration:underline;text-decoration-thickness:1.5px}
 .menu a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}   /* you are here */
-.candle{position:relative;z-index:0;align-self:flex-end;padding:4px 4px 9px;border:0;background:none;line-height:0}
-.candle::before{content:"";position:absolute;z-index:-1;left:-170px;top:-133px;width:380px;height:290px;background:var(--glow);pointer-events:none}
-.candle svg{display:block;width:36px;height:46px;fill:currentColor}
+.candle{
+  --candle:26px;   /* the candle's height; phones have their own, further down */
+  position:relative;z-index:0;align-self:flex-end;display:flex;align-items:flex-end;justify-content:center;
+  width:44px;height:46px;   /* the area that can be clicked or tapped, bigger than the drawing */
+  margin:0 calc((var(--candle)*.78 - 44px)/2);padding:0 0 calc(9px + .3em);border:0;background:none;line-height:0;
+}
+.candle::before{content:"";position:absolute;z-index:-1;left:-129px;top:-105px;width:300px;height:230px;background:var(--glow);pointer-events:none}
+.candle svg{display:block;width:auto;height:var(--candle);fill:currentColor}
 .candle .line,.candle .flame{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .candle .lit{display:var(--lit);fill:#ffbe57;stroke:#ffbe57}
 .candle .core{display:var(--lit);fill:#fff3d6}
@@ -194,9 +199,8 @@ code,kbd,samp{font-size:.82em}
   .name{padding:10px 0;font-size:clamp(1.063rem,5.3vw,1.188rem);line-height:1.5rem}
   .menu{gap:clamp(12px,4.6vw,18px);font-size:clamp(.938rem,4.7vw,1.063rem);line-height:1.5rem}
   .menu a{padding:10px 0}
-  .candle{margin:0 -7px 0 -6px;padding:4px 7px 9px}
-  .candle svg{width:30px;height:38px}
-  .candle::before{left:-130px;top:-110px;width:300px;height:240px}
+  .candle{--candle:23px;height:44px}
+  .candle::before{left:-104px;top:-89px;width:250px;height:200px}
   .text h2,.topic h2{font-size:1.5rem}
   .text h3{font-size:1.25rem}
   .text blockquote{padding-left:1em}

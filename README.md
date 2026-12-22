@@ -74,7 +74,8 @@ ones): old links keep working, and keep their `#anchor`.
 - **Colors:** the first block of `assets/css/style.css`. The dark ones are written twice, once
   for the candle and once for readers whose device is set to dark.
 - **Text size:** `font-size:100%` under `html` in the same file scales all the type at once: 95%
-  is a bit smaller, 105% a bit bigger. The candle keeps its size.
+  is a bit smaller, 105% a bit bigger.
+- **Candle size:** `--candle` in the same file, once for desktop (26px) and once for phones (23px).
 - **The name, the menu and the candle** are in `_includes/header.html` and
   `_includes/candle.html`.
 - **The line at the top of the home page** is `description` in `_config.yml`; the motto at the

@@ -2,7 +2,7 @@
 title:        "teo's codex"
 tagline:      "gradatim per vitam"
 tagline_gloss: "step by step through life"   # the motto's translation, in the footer
-description:  "Essays and experiments on programming, engineering, robotics, defense, philosophy, and entrepreneurship, by teo."
+description:  "Essays on engineering, defense, philosophy, and entrepreneurship."
 url:          "https://teocos.com"
 baseurl:      ""
 lang:         "en"

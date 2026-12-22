@@ -2,14 +2,14 @@
 layout: none
 permalink: /robots.txt
 ---
-# robots.txt — teo's codex
+# robots.txt for teo's codex
 # Traditional search crawlers and AI answer engines are both welcome.
 # A curated, machine-readable guide to the site lives at /llms.txt.
 
 User-agent: *
 Allow: /
 
-# ── AI search / answer-engine retrieval bots — ALLOWED (this is what earns
+# ── AI search / answer-engine retrieval bots: ALLOWED (this is what earns
 #    citations in ChatGPT, Claude, Perplexity, Copilot, Apple & Google AI) ──
 User-agent: OAI-SearchBot
 Allow: /
@@ -38,7 +38,7 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# ── AI *training* bots — ALLOWED by default (open) ──
+# ── AI *training* bots: ALLOWED by default (open) ──
 # To keep your writing OUT of model-training sets while STILL appearing in AI
 # search answers above, comment each "Allow: /" and uncomment its "Disallow: /".
 User-agent: GPTBot

@@ -8,7 +8,7 @@
 {%- if page.title -%}
   {%- assign page_title = page.title | append: " · " | append: site.title -%}
 {%- else -%}
-  {%- assign page_title = site.title | append: " — " | append: site.tagline -%}
+  {%- assign page_title = site.title | append: " · " | append: site.tagline -%}
 {%- endif -%}
 {%- assign desc = page.description | default: page.excerpt | default: site.description -%}
 {%- assign desc = desc | strip_html | normalize_whitespace | truncate: 200 -%}
