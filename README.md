@@ -1,8 +1,8 @@
 # teo's codex
 
-A hand-built Jekyll theme for GitHub Pages, kept as small as it can be: large type in one
-typeface, ink blue on near-white, everything lined up on the left. The candle at the top right
-is the light/dark switch. Plain CSS, no build step, and nothing on the page moves.
+A hand-built Jekyll theme for GitHub Pages, kept as small as it can be: one typeface, ink blue
+on near-white, everything lined up on the left. The candle at the top right is the light/dark
+switch. Plain CSS, no build step, and nothing on the page moves.
 
 ## Deploy
 
@@ -69,8 +69,10 @@ ones): old links keep working, and keep their `#anchor`.
 
 ## Change the look or the words
 
-- **Colors and sizes:** `assets/css/style.css`. The colors are the first block. The dark ones
-  are written twice, once for the candle and once for readers whose device is set to dark.
+- **Colors:** the first block of `assets/css/style.css`. The dark ones are written twice, once
+  for the candle and once for readers whose device is set to dark.
+- **Text size:** `font-size:100%` under `html` in the same file scales all the type at once: 95%
+  is a bit smaller, 105% a bit bigger. The candle keeps its size.
 - **The name, the menu and the candle** are in `_includes/header.html` and
   `_includes/candle.html`.
 - **The line at the top of the home page** is `description` in `_config.yml`; the motto at the
