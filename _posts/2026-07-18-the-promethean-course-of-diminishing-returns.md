@@ -2,9 +2,9 @@
 layout: post
 title: "The Promethean C(o)urse of Diminishing Returns"
 date: 2026-07-18
-last_modified_at: 2026-12-22   # shown as "Updated"
+last_modified_at: 2026-12-23   # shown as "Updated"
 tags: [philosophy, technology, ethics]
-description: "Was the fire of Prometheus a gift, or our first dependency? Diogenes against Aeschylus on technique without virtue, and the e/acc way through."
+description: "Was the fire of Prometheus a gift, or the first drug we got hooked on? Diogenes against Aeschylus on technique without virtue, and the e/acc way through."
 image: "/assets/img/prometheus-bound.jpg"
 image_width: 2000
 image_height: 800
@@ -13,30 +13,30 @@ image_caption: "Prometheus bound"
 source: "https://x.com/phteocos/status/2078525057199174077"   # first posted on X (not shown on the page)
 ---
 
-After receiving the fire of Prometheus, says Diogenes the Cynic, men first gathered in cities to escape the dangers outside. Yet once there, they turned on each other and committed every kind of wrong, even the worst atrocities, as if that had been their purpose all along. This Promethean humanity, powered by technique, reason, and genius, is more violent than it was before the fire and also, paradoxically, weaker and softer.
+Prometheus stole fire from the gods and gave it to us, and according to Diogenes the Cynic, that's when everything went wrong. Men first gathered in cities to get away from the dangers of the wild. Then, once they were all together, they turned on each other and did every horrible thing they could think of, as if that was the reason they'd come. This Promethean humanity, powered by technique, reason, and genius, is more violent than the one before the fire, and somehow it's also weaker and softer.
 
-Dio Chrysostom preserves this critique in *Discourse 6*. It goes against the traditional view in Aeschylus' *Prometheus Bound*, where the Titan is mankind's heroic savior. Aeschylus saw technology setting men free. Diogenes saw in it the beginning of their corruption.
+We have this from Dio Chrysostom's *Discourse 6*, and it goes against the version everybody knows, Aeschylus' *Prometheus Bound*, where the Titan is the hero who saves mankind. For Aeschylus, technology set us free. Diogenes thought it's what ruined us.
 
 ## The Illusion of the Gift
 
-The weakness and frivolity of men began with the discovery and the gift of the Olympian fire.
+We started getting weak and silly the day we got the fire of Olympus.
 
-Contrary to Aeschylus' portrayal, Zeus certainly did not hate men, nor did he deny them any good. He had nothing to do with the worsening of the human condition, and he did not curse men for Prometheus' transgression. Humanity cursed itself by accepting a gift stolen from Heaven.
+Whatever Aeschylus says, Zeus didn't hate us. He didn't keep anything good from us, he had nothing to do with our lives getting worse, and he didn't curse anybody over what Prometheus did. We cursed ourselves when we took a gift that was stolen from Heaven.
 
-The cunning that men put into so many discoveries and inventions was of comparatively little benefit to later generations. Reason did not fail us. Men have the intelligence to promote virtue and justice, and they use it to chase pleasure.
+Men were clever enough to discover and invent an awful lot of things, and it did surprisingly little good for the people who came after them. You can't blame reason for that. We have enough brains to build virtue and justice, and we use them to chase pleasure.
 
 ## The Trap of Pleasure and Providence
 
-And so, seeking pleasure above everything, men make their lives less pleasant and more tiring. They imagine they are providing for themselves, and they perish miserably from too much worry and foresight.
+And the more men chase pleasure, the less pleasant and more tiring their lives get. They think they're providing for themselves, and they die miserable from all the worrying and planning ahead.
 
 > Worrying too much about providence and planning is the root cause of all the anxiety and tiredness of civilized life.
 
-So it is rightly said that providence (*Promētheús*, from *πρό*, "before," and *μανθάνω*, "to learn") was bound to a rock, its liver devoured by the eagle.
+So it's only fair that providence (*Promētheús*, from *πρό*, "before," and *μανθάνω*, "to learn") ended up tied to a rock with an eagle eating its liver.
 
 ## The Blind Spot of Technique {#the-blindspot-of-technique}
 
-Plato identifies the same problem in the *Protagoras*. Prometheus gave us the technical arts we needed to survive, but he could not give us the civic art. Politics, justice, and the ability to live together belonged to Zeus alone. Without them, our technical brilliance amounts to little more than better and better weapons to turn on one another.
+Plato saw the same problem in the *Protagoras*. Prometheus gave us the technical skills we needed to survive, but he couldn't give us the civic ones. Politics, justice, and knowing how to live together belonged to Zeus alone. Without those, all our technical genius just gets us better and better weapons to use on each other.
 
-Technology has become an essential drug, a dependency we cannot shake. We are hooked on a tool we engineered ourselves, one that extends our physical sovereignty over the universe. But could we ever use our Promethean prowess to *art-ificially* craft a form of Politics as virtuous as the one bound to Olympus, or more so?
+By now technology is a drug we need and can't quit. We're hooked on something we built ourselves, and it really does give us more and more power over the universe. But could we ever use our Promethean talent to *art-ificially* make a Politics as good as the one Zeus kept on Olympus, or even better?
 
-By 2026 we have proven that we have the genius to build every hammer we might need. We still lack the wisdom to see that our toughest ontological shortcomings are not nails. **You already have access to what was reserved to Zeus for two millennia. You just have to order your free will toward its proper exercise.**
+It's 2026, and we've proven that we literally have the genius to build every hammer we might ever need. What we still don't have is the wisdom to see that our toughest ontological problems aren't nails. **You already have access to what was reserved to Zeus for two millennia. You just have to order your free will toward its proper exercise.**

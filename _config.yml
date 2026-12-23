@@ -36,7 +36,7 @@ newsletter:
   form_id:  "1FAIpQLSfgbBqe31seXZ6pvlOdwTeRUBDyRrOAlRqwIzJY5IPKe9aJXg"
   entry_id: "entry.279120078"
   # label:  "New entries by email"               # the words above the box
-  # note:   "Now and then. No spam, no noise."   # the words under it
+  note:     "You’ll only hear from me when I publish something new."   # the words under it
 
 # ── search engines ────────────────────────────────────────────
 # Claim the site in each one, choose the "HTML tag" method and paste the code here.
