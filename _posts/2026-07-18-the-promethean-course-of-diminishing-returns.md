@@ -5,7 +5,7 @@ date: 2026-07-18
 last_modified_at: 2026-12-22   # shown as "Updated"
 tags: [philosophy, technology, ethics]
 description: "Was the fire of Prometheus a gift, or our first dependency? Diogenes against Aeschylus on technique without virtue, and the e/acc way through."
-image: "/assets/img/prometheus.jpg"
+image: "/assets/img/prometheus-bound.jpg"
 image_width: 2000
 image_height: 800
 image_alt: "Prometheus in silhouette, chained to a rock and looking up at an eagle with its wings spread, half in light and half in dark"

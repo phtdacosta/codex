@@ -20,7 +20,7 @@ social:
 email:      ""              # optional: shown in the footer if set
 kofi:       "teocos"        # Ko-fi username, for "Support on Ko-fi" in the footer
 google_analytics: "G-LR2601DRCQ"
-og_image:   "/assets/img/og-default.png"
+og_image:   "/assets/img/teos-codex.png"
 
 # ── newsletter (Google Forms backend) ─────────────────────────
 # Setup: make a Google Form with ONE "Email" short-answer question, marked Required.

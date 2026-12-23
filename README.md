@@ -103,8 +103,9 @@ ones): old links keep working, and keep their `#anchor`.
 - Both are under the SIL Open Font License; the licenses are next to the fonts (`OFL-*.txt`).
 - **WebP:** when `cover.webp` sits next to `cover.png`, browsers get the lighter file and social
   previews keep the original. To make one: [squoosh.app](https://squoosh.app), WebP, width 1440,
-  quality 90 or more (soft gradients show bands below that). When you replace a picture, replace
-  both files.
+  quality 90 or more (soft gradients show bands below that). When you replace a picture, give
+  both files a new name and change `image:`. Apps keep a preview picture by its address, so under
+  the old name they would go on showing the old one.
 
 ## Search and AI answers
 
@@ -125,7 +126,7 @@ ones): old links keep working, and keep their `#anchor`.
 - `index.html` is the home page, `tags/index.html` is Topics, `404.html` is "Page not found".
 - `assets/favicon.svg` is the tab icon (it follows light and dark), `favicon.ico` the same for older
   browsers and `apple-touch-icon.png` the one for phone home screens.
-- `assets/img/og-default.png` is the picture that shows when someone shares a page that has none of
+- `assets/img/teos-codex.png` is the picture that shows when someone shares a page that has none of
   its own.
 
 `theme: null` in `_config.yml` keeps GitHub's default theme out of the build; its stylesheet

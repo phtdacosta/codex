@@ -11,7 +11,7 @@ redirect_from:
   - /2026/08/fate-as-antecedent-freedom-research-program/   # its old address as a post
 tags: [philosophy, metaphysics, research, methodology]
 description: "The problems this theory still has to solve, in order, and what would count as success or failure for each. Identity comes first, astrology last."
-image: "/assets/img/greek-ruler.png"
+image: "/assets/img/measuring-rule.png"
 image_width: 1600
 image_height: 640
 image_alt: "A ruler marked from 0 to 20, dark blue on the light side of the picture and ivory on the dark side"

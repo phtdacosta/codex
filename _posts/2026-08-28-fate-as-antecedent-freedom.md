@@ -5,7 +5,7 @@ date: 2026-08-28
 last_modified_at: 2026-12-22   # shown as "Updated"
 tags: [philosophy, metaphysics, free-will, theology]
 description: "One choice made before the world, woven with everyone else's into a single history that only runs forward. An essay on fate, free will, and providence."
-image: "/assets/img/moirai.png"
+image: "/assets/img/three-fates.png"
 image_width: 1600
 image_height: 640
 image_alt: "The three Fates in silhouette, from light into dark: one lets thread fall from a spindle, one holds a measuring rod, one opens a pair of shears"

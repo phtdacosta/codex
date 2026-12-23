@@ -12,7 +12,7 @@ redirect_from:
   - /2026/08/fate-as-antecedent-freedom-references/   # its old address as a post
 tags: [philosophy, metaphysics, reference, sources]
 description: "An A to Z of the terms and sources behind the essay: what each one means, what it does for the argument, its limits, and the evidence against it."
-image: "/assets/img/greek-papyrus.png"
+image: "/assets/img/papyrus-scroll.png"
 image_width: 1600
 image_height: 640
 image_alt: "An unrolled papyrus scroll in dark blue on a light background, next to ivory papyrus plants on black"
